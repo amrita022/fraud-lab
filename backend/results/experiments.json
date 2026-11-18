@@ -1,0 +1,3013 @@
+[
+  {
+    "id": "exp-20261119-014748",
+    "timestamp": "2026-11-19T01:47:48.769475Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 6788,
+    "modelsEvaluated": [
+      "xgboost",
+      "logistic-regression"
+    ],
+    "results": {
+      "xgboost": {
+        "modelId": "xgboost",
+        "modelName": "XGBoost",
+        "category": "CLASSICAL",
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1Score": 1.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 1.0,
+        "decisionThreshold": 0.1,
+        "trainingTimeSec": 0.155,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 799,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.0013,
+            "y": 1.0
+          },
+          {
+            "x": 0.0038,
+            "y": 1.0
+          },
+          {
+            "x": 0.0113,
+            "y": 1.0
+          },
+          {
+            "x": 0.0188,
+            "y": 1.0
+          },
+          {
+            "x": 0.02,
+            "y": 1.0
+          },
+          {
+            "x": 0.0225,
+            "y": 1.0
+          },
+          {
+            "x": 0.0238,
+            "y": 1.0
+          },
+          {
+            "x": 0.0426,
+            "y": 1.0
+          },
+          {
+            "x": 0.0513,
+            "y": 1.0
+          },
+          {
+            "x": 0.0526,
+            "y": 1.0
+          },
+          {
+            "x": 0.0738,
+            "y": 1.0
+          },
+          {
+            "x": 0.0763,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0013
+          },
+          {
+            "x": 1.0,
+            "y": 0.0161
+          },
+          {
+            "x": 1.0,
+            "y": 0.0164
+          },
+          {
+            "x": 1.0,
+            "y": 0.0167
+          },
+          {
+            "x": 1.0,
+            "y": 0.0233
+          },
+          {
+            "x": 1.0,
+            "y": 0.0238
+          },
+          {
+            "x": 1.0,
+            "y": 0.0286
+          },
+          {
+            "x": 1.0,
+            "y": 0.05
+          },
+          {
+            "x": 1.0,
+            "y": 0.0526
+          },
+          {
+            "x": 1.0,
+            "y": 0.0588
+          },
+          {
+            "x": 1.0,
+            "y": 0.0625
+          },
+          {
+            "x": 1.0,
+            "y": 0.1
+          },
+          {
+            "x": 1.0,
+            "y": 0.1111
+          },
+          {
+            "x": 1.0,
+            "y": 0.125
+          },
+          {
+            "x": 1.0,
+            "y": 0.1429
+          },
+          {
+            "x": 1.0,
+            "y": 0.1667
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          },
+          {
+            "x": 1.0,
+            "y": 0.25
+          },
+          {
+            "x": 1.0,
+            "y": 0.5
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 100.00%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "n_estimators": 120,
+          "max_depth": 5,
+          "learning_rate": 0.08,
+          "scale_pos_weight": null,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "random_state": 42,
+          "computed_scale_pos_weight": 1.0
+        },
+        "featureImportance": [
+          {
+            "feature": "V4",
+            "importance": 0.5576,
+            "percentage": 55.76,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V14",
+            "importance": 0.3511,
+            "percentage": 35.11,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V10",
+            "importance": 0.0585,
+            "percentage": 5.85,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V17",
+            "importance": 0.0127,
+            "percentage": 1.27,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V11",
+            "importance": 0.0041,
+            "percentage": 0.41,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V9",
+            "importance": 0.0037,
+            "percentage": 0.37,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V12",
+            "importance": 0.0036,
+            "percentage": 0.36,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "Time",
+            "importance": 0.0024,
+            "percentage": 0.24,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V13",
+            "importance": 0.0021,
+            "percentage": 0.21,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V16",
+            "importance": 0.0019,
+            "percentage": 0.19,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V22",
+            "importance": 0.0019,
+            "percentage": 0.19,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V19",
+            "importance": 0.0005,
+            "percentage": 0.05,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V1",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V2",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V3",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V5",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V6",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V7",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V8",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V15",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V18",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V20",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V21",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V23",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V24",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V25",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V26",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V27",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V28",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "Amount",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          }
+        ]
+      },
+      "logistic-regression": {
+        "modelId": "logistic-regression",
+        "modelName": "Logistic Regression",
+        "category": "CLASSICAL",
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1Score": 1.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 1.0,
+        "decisionThreshold": 0.1,
+        "trainingTimeSec": 0.013,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 799,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0013
+          },
+          {
+            "x": 1.0,
+            "y": 0.0013
+          },
+          {
+            "x": 1.0,
+            "y": 0.0014
+          },
+          {
+            "x": 1.0,
+            "y": 0.0016
+          },
+          {
+            "x": 1.0,
+            "y": 0.0017
+          },
+          {
+            "x": 1.0,
+            "y": 0.0019
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.0031
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0046
+          },
+          {
+            "x": 1.0,
+            "y": 0.0061
+          },
+          {
+            "x": 1.0,
+            "y": 0.009
+          },
+          {
+            "x": 1.0,
+            "y": 0.0172
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 100.00%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "random_state": 42
+        },
+        "featureImportance": [
+          {
+            "feature": "V14",
+            "importance": 1.1602,
+            "rawCoefficient": -1.1602,
+            "oddsRatio": 0.3134,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V4",
+            "importance": 1.0319,
+            "rawCoefficient": 1.0319,
+            "oddsRatio": 2.8064,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V17",
+            "importance": 0.8696,
+            "rawCoefficient": -0.8696,
+            "oddsRatio": 0.4191,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V12",
+            "importance": 0.8571,
+            "rawCoefficient": -0.8571,
+            "oddsRatio": 0.4244,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V10",
+            "importance": 0.8152,
+            "rawCoefficient": -0.8152,
+            "oddsRatio": 0.4426,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V11",
+            "importance": 0.7076,
+            "rawCoefficient": 0.7076,
+            "oddsRatio": 2.0292,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V25",
+            "importance": 0.3569,
+            "rawCoefficient": -0.3569,
+            "oddsRatio": 0.6998,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V19",
+            "importance": 0.2595,
+            "rawCoefficient": -0.2595,
+            "oddsRatio": 0.7714,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V16",
+            "importance": 0.2584,
+            "rawCoefficient": 0.2584,
+            "oddsRatio": 1.2948,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "Time",
+            "importance": 0.2487,
+            "rawCoefficient": 0.2487,
+            "oddsRatio": 1.2824,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V1",
+            "importance": 0.1922,
+            "rawCoefficient": 0.1922,
+            "oddsRatio": 1.212,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V18",
+            "importance": 0.1917,
+            "rawCoefficient": 0.1917,
+            "oddsRatio": 1.2113,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V24",
+            "importance": 0.1498,
+            "rawCoefficient": 0.1498,
+            "oddsRatio": 1.1616,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V9",
+            "importance": 0.1431,
+            "rawCoefficient": -0.1431,
+            "oddsRatio": 0.8666,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "Amount",
+            "importance": 0.1424,
+            "rawCoefficient": 0.1424,
+            "oddsRatio": 1.153,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V22",
+            "importance": 0.1333,
+            "rawCoefficient": 0.1333,
+            "oddsRatio": 1.1426,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V26",
+            "importance": 0.127,
+            "rawCoefficient": -0.127,
+            "oddsRatio": 0.8807,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V15",
+            "importance": 0.1109,
+            "rawCoefficient": 0.1109,
+            "oddsRatio": 1.1173,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V3",
+            "importance": 0.1027,
+            "rawCoefficient": 0.1027,
+            "oddsRatio": 1.1082,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V13",
+            "importance": 0.0724,
+            "rawCoefficient": -0.0724,
+            "oddsRatio": 0.9301,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V8",
+            "importance": 0.0622,
+            "rawCoefficient": -0.0622,
+            "oddsRatio": 0.9397,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V2",
+            "importance": 0.0554,
+            "rawCoefficient": 0.0554,
+            "oddsRatio": 1.057,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V20",
+            "importance": 0.0443,
+            "rawCoefficient": 0.0443,
+            "oddsRatio": 1.0453,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V21",
+            "importance": 0.0384,
+            "rawCoefficient": -0.0384,
+            "oddsRatio": 0.9624,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V5",
+            "importance": 0.0372,
+            "rawCoefficient": 0.0372,
+            "oddsRatio": 1.0379,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V7",
+            "importance": 0.0368,
+            "rawCoefficient": -0.0368,
+            "oddsRatio": 0.9639,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V23",
+            "importance": 0.0221,
+            "rawCoefficient": 0.0221,
+            "oddsRatio": 1.0223,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V27",
+            "importance": 0.0138,
+            "rawCoefficient": -0.0138,
+            "oddsRatio": 0.9863,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V28",
+            "importance": 0.0122,
+            "rawCoefficient": 0.0122,
+            "oddsRatio": 1.0123,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V6",
+            "importance": 0.0102,
+            "rawCoefficient": 0.0102,
+            "oddsRatio": 1.0102,
+            "direction": "Risk Amplifier (Positive)"
+          }
+        ]
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 2,789 minority instances in training partition (k_neighbors=4). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 1 real frauds (0.125%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 1 real frauds (0.25%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-20261119-013435",
+    "timestamp": "2026-11-19T01:34:35.837864Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 5092,
+    "modelsEvaluated": [
+      "xgboost",
+      "logistic-regression"
+    ],
+    "results": {
+      "xgboost": {
+        "modelId": "xgboost",
+        "modelName": "XGBoost",
+        "category": "CLASSICAL",
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1Score": 1.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 1.0,
+        "decisionThreshold": 0.5,
+        "trainingTimeSec": 0.139,
+        "inferenceLatencyMs": 0.001,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 599,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.0033,
+            "y": 1.0
+          },
+          {
+            "x": 0.005,
+            "y": 1.0
+          },
+          {
+            "x": 0.0083,
+            "y": 1.0
+          },
+          {
+            "x": 0.0117,
+            "y": 1.0
+          },
+          {
+            "x": 0.0284,
+            "y": 1.0
+          },
+          {
+            "x": 0.0317,
+            "y": 1.0
+          },
+          {
+            "x": 0.0601,
+            "y": 1.0
+          },
+          {
+            "x": 0.0751,
+            "y": 1.0
+          },
+          {
+            "x": 0.0785,
+            "y": 1.0
+          },
+          {
+            "x": 0.0801,
+            "y": 1.0
+          },
+          {
+            "x": 0.0885,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0017
+          },
+          {
+            "x": 1.0,
+            "y": 0.0185
+          },
+          {
+            "x": 1.0,
+            "y": 0.0204
+          },
+          {
+            "x": 1.0,
+            "y": 0.0208
+          },
+          {
+            "x": 1.0,
+            "y": 0.0217
+          },
+          {
+            "x": 1.0,
+            "y": 0.027
+          },
+          {
+            "x": 1.0,
+            "y": 0.05
+          },
+          {
+            "x": 1.0,
+            "y": 0.0526
+          },
+          {
+            "x": 1.0,
+            "y": 0.0556
+          },
+          {
+            "x": 1.0,
+            "y": 0.125
+          },
+          {
+            "x": 1.0,
+            "y": 0.1429
+          },
+          {
+            "x": 1.0,
+            "y": 0.1667
+          },
+          {
+            "x": 1.0,
+            "y": 0.25
+          },
+          {
+            "x": 1.0,
+            "y": 0.3333
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 100.00%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "n_estimators": 120,
+          "max_depth": 5,
+          "learning_rate": 0.08,
+          "scale_pos_weight": null,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "random_state": 42,
+          "computed_scale_pos_weight": 1.0
+        },
+        "featureImportance": [
+          {
+            "feature": "V4",
+            "importance": 0.5414,
+            "percentage": 54.14,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V14",
+            "importance": 0.3791,
+            "percentage": 37.91,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V11",
+            "importance": 0.0422,
+            "percentage": 4.22,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V17",
+            "importance": 0.0207,
+            "percentage": 2.07,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V12",
+            "importance": 0.0077,
+            "percentage": 0.77,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V10",
+            "importance": 0.006,
+            "percentage": 0.6,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V5",
+            "importance": 0.0012,
+            "percentage": 0.12,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V16",
+            "importance": 0.001,
+            "percentage": 0.1,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "Time",
+            "importance": 0.0007,
+            "percentage": 0.07,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V1",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V2",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V3",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V6",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V7",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V8",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V9",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V13",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V15",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V18",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V19",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V20",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V21",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V22",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V23",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V24",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V25",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V26",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V27",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V28",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "Amount",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          }
+        ]
+      },
+      "logistic-regression": {
+        "modelId": "logistic-regression",
+        "modelName": "Logistic Regression",
+        "category": "CLASSICAL",
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1Score": 1.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 1.0,
+        "decisionThreshold": 0.5,
+        "trainingTimeSec": 0.012,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 599,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0017
+          },
+          {
+            "x": 1.0,
+            "y": 0.0018
+          },
+          {
+            "x": 1.0,
+            "y": 0.0019
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0028
+          },
+          {
+            "x": 1.0,
+            "y": 0.0031
+          },
+          {
+            "x": 1.0,
+            "y": 0.0036
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.005
+          },
+          {
+            "x": 1.0,
+            "y": 0.0063
+          },
+          {
+            "x": 1.0,
+            "y": 0.0083
+          },
+          {
+            "x": 1.0,
+            "y": 0.0125
+          },
+          {
+            "x": 1.0,
+            "y": 0.025
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 100.00%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "random_state": 42
+        },
+        "featureImportance": [
+          {
+            "feature": "V4",
+            "importance": 1.0353,
+            "rawCoefficient": 1.0353,
+            "oddsRatio": 2.8161,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V14",
+            "importance": 1.0286,
+            "rawCoefficient": -1.0286,
+            "oddsRatio": 0.3575,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V17",
+            "importance": 0.9602,
+            "rawCoefficient": -0.9602,
+            "oddsRatio": 0.3828,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V11",
+            "importance": 0.8323,
+            "rawCoefficient": 0.8323,
+            "oddsRatio": 2.2985,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V12",
+            "importance": 0.6902,
+            "rawCoefficient": -0.6902,
+            "oddsRatio": 0.5015,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V10",
+            "importance": 0.5845,
+            "rawCoefficient": -0.5845,
+            "oddsRatio": 0.5574,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V13",
+            "importance": 0.4572,
+            "rawCoefficient": -0.4572,
+            "oddsRatio": 0.633,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V3",
+            "importance": 0.3916,
+            "rawCoefficient": 0.3916,
+            "oddsRatio": 1.4794,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V18",
+            "importance": 0.3615,
+            "rawCoefficient": 0.3615,
+            "oddsRatio": 1.4355,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V1",
+            "importance": 0.2772,
+            "rawCoefficient": 0.2772,
+            "oddsRatio": 1.3194,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V16",
+            "importance": 0.1811,
+            "rawCoefficient": 0.1811,
+            "oddsRatio": 1.1985,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V7",
+            "importance": 0.174,
+            "rawCoefficient": -0.174,
+            "oddsRatio": 0.8403,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V2",
+            "importance": 0.1692,
+            "rawCoefficient": -0.1692,
+            "oddsRatio": 0.8443,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V20",
+            "importance": 0.1633,
+            "rawCoefficient": 0.1633,
+            "oddsRatio": 1.1773,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V15",
+            "importance": 0.115,
+            "rawCoefficient": -0.115,
+            "oddsRatio": 0.8914,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V25",
+            "importance": 0.1075,
+            "rawCoefficient": -0.1075,
+            "oddsRatio": 0.8981,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V6",
+            "importance": 0.0953,
+            "rawCoefficient": 0.0953,
+            "oddsRatio": 1.0999,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V9",
+            "importance": 0.0932,
+            "rawCoefficient": -0.0932,
+            "oddsRatio": 0.911,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V19",
+            "importance": 0.0864,
+            "rawCoefficient": -0.0864,
+            "oddsRatio": 0.9172,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V8",
+            "importance": 0.0794,
+            "rawCoefficient": -0.0794,
+            "oddsRatio": 0.9237,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V26",
+            "importance": 0.0742,
+            "rawCoefficient": 0.0742,
+            "oddsRatio": 1.077,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "Amount",
+            "importance": 0.0707,
+            "rawCoefficient": 0.0707,
+            "oddsRatio": 1.0733,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "Time",
+            "importance": 0.0648,
+            "rawCoefficient": -0.0648,
+            "oddsRatio": 0.9372,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V5",
+            "importance": 0.0369,
+            "rawCoefficient": -0.0369,
+            "oddsRatio": 0.9637,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V28",
+            "importance": 0.0309,
+            "rawCoefficient": 0.0309,
+            "oddsRatio": 1.0314,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V23",
+            "importance": 0.0302,
+            "rawCoefficient": 0.0302,
+            "oddsRatio": 1.0306,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V24",
+            "importance": 0.0248,
+            "rawCoefficient": -0.0248,
+            "oddsRatio": 0.9755,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V22",
+            "importance": 0.0064,
+            "rawCoefficient": 0.0064,
+            "oddsRatio": 1.0064,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V27",
+            "importance": 0.0046,
+            "rawCoefficient": 0.0046,
+            "oddsRatio": 1.0046,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V21",
+            "importance": 0.0001,
+            "rawCoefficient": -0.0001,
+            "oddsRatio": 0.9999,
+            "direction": "Risk Reducer (Negative)"
+          }
+        ]
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 2,092 minority instances in training partition (k_neighbors=3). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 1 real frauds (0.1667%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 0 real frauds (0.0%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-20261119-012958",
+    "timestamp": "2026-11-19T01:29:58.686965Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 8486,
+    "modelsEvaluated": [
+      "xgboost",
+      "random-forest",
+      "logistic-regression"
+    ],
+    "results": {
+      "xgboost": {
+        "modelId": "xgboost",
+        "modelName": "XGBoost",
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1Score": 0.6667,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.75,
+        "trainingTimeSec": 0.11,
+        "inferenceLatencyMs": 0.001,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 998,
+          "fn": 1
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.005,
+            "y": 1.0
+          },
+          {
+            "x": 0.01,
+            "y": 1.0
+          },
+          {
+            "x": 0.011,
+            "y": 1.0
+          },
+          {
+            "x": 0.013,
+            "y": 1.0
+          },
+          {
+            "x": 0.018,
+            "y": 1.0
+          },
+          {
+            "x": 0.0351,
+            "y": 1.0
+          },
+          {
+            "x": 0.0361,
+            "y": 1.0
+          },
+          {
+            "x": 0.0601,
+            "y": 1.0
+          },
+          {
+            "x": 0.0651,
+            "y": 1.0
+          },
+          {
+            "x": 0.0731,
+            "y": 1.0
+          },
+          {
+            "x": 0.0842,
+            "y": 1.0
+          },
+          {
+            "x": 0.1062,
+            "y": 1.0
+          },
+          {
+            "x": 0.4459,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0045
+          },
+          {
+            "x": 1.0,
+            "y": 0.0185
+          },
+          {
+            "x": 1.0,
+            "y": 0.0233
+          },
+          {
+            "x": 1.0,
+            "y": 0.0267
+          },
+          {
+            "x": 1.0,
+            "y": 0.0299
+          },
+          {
+            "x": 1.0,
+            "y": 0.0323
+          },
+          {
+            "x": 1.0,
+            "y": 0.0526
+          },
+          {
+            "x": 1.0,
+            "y": 0.0541
+          },
+          {
+            "x": 1.0,
+            "y": 0.1
+          },
+          {
+            "x": 1.0,
+            "y": 0.1053
+          },
+          {
+            "x": 1.0,
+            "y": 0.1111
+          },
+          {
+            "x": 1.0,
+            "y": 0.1176
+          },
+          {
+            "x": 1.0,
+            "y": 0.125
+          },
+          {
+            "x": 1.0,
+            "y": 0.1333
+          },
+          {
+            "x": 1.0,
+            "y": 0.1538
+          },
+          {
+            "x": 1.0,
+            "y": 0.1667
+          },
+          {
+            "x": 1.0,
+            "y": 0.2857
+          },
+          {
+            "x": 1.0,
+            "y": 0.3333
+          },
+          {
+            "x": 1.0,
+            "y": 0.4
+          },
+          {
+            "x": 1.0,
+            "y": 0.5
+          },
+          {
+            "x": 1.0,
+            "y": 0.6667
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.5,
+            "y": 1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ]
+      },
+      "random-forest": {
+        "modelId": "random-forest",
+        "modelName": "Random Forest",
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1Score": 0.6667,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.75,
+        "trainingTimeSec": 0.195,
+        "inferenceLatencyMs": 0.016,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 998,
+          "fn": 1
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.001,
+            "y": 1.0
+          },
+          {
+            "x": 0.003,
+            "y": 1.0
+          },
+          {
+            "x": 0.006,
+            "y": 1.0
+          },
+          {
+            "x": 0.007,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.2222
+          },
+          {
+            "x": 1.0,
+            "y": 0.25
+          },
+          {
+            "x": 1.0,
+            "y": 0.4
+          },
+          {
+            "x": 1.0,
+            "y": 0.6667
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.5,
+            "y": 1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ]
+      },
+      "logistic-regression": {
+        "modelId": "logistic-regression",
+        "modelName": "Logistic Regression",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1Score": 1.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 1.0,
+        "trainingTimeSec": 0.006,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 998,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ]
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 3,488 minority instances in training partition (k_neighbors=4). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 2 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 1 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-20261119-012958",
+    "timestamp": "2026-11-19T01:29:58.326203Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "NONE",
+    "totalSamples": 3000,
+    "modelsEvaluated": [
+      "autoencoder"
+    ],
+    "results": {
+      "autoencoder": {
+        "modelId": "autoencoder",
+        "modelName": "Autoencoder (Unsupervised)",
+        "precision": 0.1429,
+        "recall": 1.0,
+        "f1Score": 0.25,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.995,
+        "trainingTimeSec": 0.95,
+        "inferenceLatencyMs": 0.048,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 6,
+          "tn": 593,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0017
+          },
+          {
+            "x": 1.0,
+            "y": 0.0018
+          },
+          {
+            "x": 1.0,
+            "y": 0.0019
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0028
+          },
+          {
+            "x": 1.0,
+            "y": 0.0031
+          },
+          {
+            "x": 1.0,
+            "y": 0.0036
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.005
+          },
+          {
+            "x": 1.0,
+            "y": 0.0063
+          },
+          {
+            "x": 1.0,
+            "y": 0.0083
+          },
+          {
+            "x": 1.0,
+            "y": 0.0125
+          },
+          {
+            "x": 1.0,
+            "y": 0.025
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ]
+      }
+    },
+    "preprocessingSummary": "No resampling applied to training set.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 1 real frauds (0.1667%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 0 real frauds (0.0%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-20261119-012957",
+    "timestamp": "2026-11-19T01:29:57.330810Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 8486,
+    "modelsEvaluated": [
+      "xgboost"
+    ],
+    "results": {
+      "xgboost": {
+        "modelId": "xgboost",
+        "modelName": "XGBoost",
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1Score": 0.6667,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.75,
+        "trainingTimeSec": 0.134,
+        "inferenceLatencyMs": 0.001,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 998,
+          "fn": 1
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.005,
+            "y": 1.0
+          },
+          {
+            "x": 0.01,
+            "y": 1.0
+          },
+          {
+            "x": 0.011,
+            "y": 1.0
+          },
+          {
+            "x": 0.013,
+            "y": 1.0
+          },
+          {
+            "x": 0.018,
+            "y": 1.0
+          },
+          {
+            "x": 0.0351,
+            "y": 1.0
+          },
+          {
+            "x": 0.0361,
+            "y": 1.0
+          },
+          {
+            "x": 0.0601,
+            "y": 1.0
+          },
+          {
+            "x": 0.0651,
+            "y": 1.0
+          },
+          {
+            "x": 0.0731,
+            "y": 1.0
+          },
+          {
+            "x": 0.0842,
+            "y": 1.0
+          },
+          {
+            "x": 0.1062,
+            "y": 1.0
+          },
+          {
+            "x": 0.4459,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0045
+          },
+          {
+            "x": 1.0,
+            "y": 0.0185
+          },
+          {
+            "x": 1.0,
+            "y": 0.0233
+          },
+          {
+            "x": 1.0,
+            "y": 0.0267
+          },
+          {
+            "x": 1.0,
+            "y": 0.0299
+          },
+          {
+            "x": 1.0,
+            "y": 0.0323
+          },
+          {
+            "x": 1.0,
+            "y": 0.0526
+          },
+          {
+            "x": 1.0,
+            "y": 0.0541
+          },
+          {
+            "x": 1.0,
+            "y": 0.1
+          },
+          {
+            "x": 1.0,
+            "y": 0.1053
+          },
+          {
+            "x": 1.0,
+            "y": 0.1111
+          },
+          {
+            "x": 1.0,
+            "y": 0.1176
+          },
+          {
+            "x": 1.0,
+            "y": 0.125
+          },
+          {
+            "x": 1.0,
+            "y": 0.1333
+          },
+          {
+            "x": 1.0,
+            "y": 0.1538
+          },
+          {
+            "x": 1.0,
+            "y": 0.1667
+          },
+          {
+            "x": 1.0,
+            "y": 0.2857
+          },
+          {
+            "x": 1.0,
+            "y": 0.3333
+          },
+          {
+            "x": 1.0,
+            "y": 0.4
+          },
+          {
+            "x": 1.0,
+            "y": 0.5
+          },
+          {
+            "x": 1.0,
+            "y": 0.6667
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.5,
+            "y": 1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ]
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 3,488 minority instances in training partition (k_neighbors=4). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 2 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 1 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-20261119-012938",
+    "timestamp": "2026-11-19T01:29:38.868371Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 8486,
+    "modelsEvaluated": [
+      "xgboost",
+      "random-forest",
+      "logistic-regression"
+    ],
+    "results": {
+      "xgboost": {
+        "modelId": "xgboost",
+        "modelName": "XGBoost",
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1Score": 0.6667,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.75,
+        "trainingTimeSec": 0.106,
+        "inferenceLatencyMs": 0.001,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 998,
+          "fn": 1
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.005,
+            "y": 1.0
+          },
+          {
+            "x": 0.01,
+            "y": 1.0
+          },
+          {
+            "x": 0.011,
+            "y": 1.0
+          },
+          {
+            "x": 0.013,
+            "y": 1.0
+          },
+          {
+            "x": 0.018,
+            "y": 1.0
+          },
+          {
+            "x": 0.0351,
+            "y": 1.0
+          },
+          {
+            "x": 0.0361,
+            "y": 1.0
+          },
+          {
+            "x": 0.0601,
+            "y": 1.0
+          },
+          {
+            "x": 0.0651,
+            "y": 1.0
+          },
+          {
+            "x": 0.0731,
+            "y": 1.0
+          },
+          {
+            "x": 0.0842,
+            "y": 1.0
+          },
+          {
+            "x": 0.1062,
+            "y": 1.0
+          },
+          {
+            "x": 0.4459,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0045
+          },
+          {
+            "x": 1.0,
+            "y": 0.0185
+          },
+          {
+            "x": 1.0,
+            "y": 0.0233
+          },
+          {
+            "x": 1.0,
+            "y": 0.0267
+          },
+          {
+            "x": 1.0,
+            "y": 0.0299
+          },
+          {
+            "x": 1.0,
+            "y": 0.0323
+          },
+          {
+            "x": 1.0,
+            "y": 0.0526
+          },
+          {
+            "x": 1.0,
+            "y": 0.0541
+          },
+          {
+            "x": 1.0,
+            "y": 0.1
+          },
+          {
+            "x": 1.0,
+            "y": 0.1053
+          },
+          {
+            "x": 1.0,
+            "y": 0.1111
+          },
+          {
+            "x": 1.0,
+            "y": 0.1176
+          },
+          {
+            "x": 1.0,
+            "y": 0.125
+          },
+          {
+            "x": 1.0,
+            "y": 0.1333
+          },
+          {
+            "x": 1.0,
+            "y": 0.1538
+          },
+          {
+            "x": 1.0,
+            "y": 0.1667
+          },
+          {
+            "x": 1.0,
+            "y": 0.2857
+          },
+          {
+            "x": 1.0,
+            "y": 0.3333
+          },
+          {
+            "x": 1.0,
+            "y": 0.4
+          },
+          {
+            "x": 1.0,
+            "y": 0.5
+          },
+          {
+            "x": 1.0,
+            "y": 0.6667
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.5,
+            "y": 1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ]
+      },
+      "random-forest": {
+        "modelId": "random-forest",
+        "modelName": "Random Forest",
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1Score": 0.6667,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.75,
+        "trainingTimeSec": 0.198,
+        "inferenceLatencyMs": 0.015,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 998,
+          "fn": 1
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.001,
+            "y": 1.0
+          },
+          {
+            "x": 0.003,
+            "y": 1.0
+          },
+          {
+            "x": 0.006,
+            "y": 1.0
+          },
+          {
+            "x": 0.007,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.2222
+          },
+          {
+            "x": 1.0,
+            "y": 0.25
+          },
+          {
+            "x": 1.0,
+            "y": 0.4
+          },
+          {
+            "x": 1.0,
+            "y": 0.6667
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.5,
+            "y": 1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ]
+      },
+      "logistic-regression": {
+        "modelId": "logistic-regression",
+        "modelName": "Logistic Regression",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1Score": 1.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 1.0,
+        "trainingTimeSec": 0.028,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 998,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ]
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 3,488 minority instances in training partition (k_neighbors=4). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 2 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 1 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-20261119-012938",
+    "timestamp": "2026-11-19T01:29:38.482811Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 8486,
+    "modelsEvaluated": [
+      "xgboost"
+    ],
+    "results": {
+      "xgboost": {
+        "modelId": "xgboost",
+        "modelName": "XGBoost",
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1Score": 0.6667,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.75,
+        "trainingTimeSec": 0.11,
+        "inferenceLatencyMs": 0.001,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 998,
+          "fn": 1
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.005,
+            "y": 1.0
+          },
+          {
+            "x": 0.01,
+            "y": 1.0
+          },
+          {
+            "x": 0.011,
+            "y": 1.0
+          },
+          {
+            "x": 0.013,
+            "y": 1.0
+          },
+          {
+            "x": 0.018,
+            "y": 1.0
+          },
+          {
+            "x": 0.0351,
+            "y": 1.0
+          },
+          {
+            "x": 0.0361,
+            "y": 1.0
+          },
+          {
+            "x": 0.0601,
+            "y": 1.0
+          },
+          {
+            "x": 0.0651,
+            "y": 1.0
+          },
+          {
+            "x": 0.0731,
+            "y": 1.0
+          },
+          {
+            "x": 0.0842,
+            "y": 1.0
+          },
+          {
+            "x": 0.1062,
+            "y": 1.0
+          },
+          {
+            "x": 0.4459,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0045
+          },
+          {
+            "x": 1.0,
+            "y": 0.0185
+          },
+          {
+            "x": 1.0,
+            "y": 0.0233
+          },
+          {
+            "x": 1.0,
+            "y": 0.0267
+          },
+          {
+            "x": 1.0,
+            "y": 0.0299
+          },
+          {
+            "x": 1.0,
+            "y": 0.0323
+          },
+          {
+            "x": 1.0,
+            "y": 0.0526
+          },
+          {
+            "x": 1.0,
+            "y": 0.0541
+          },
+          {
+            "x": 1.0,
+            "y": 0.1
+          },
+          {
+            "x": 1.0,
+            "y": 0.1053
+          },
+          {
+            "x": 1.0,
+            "y": 0.1111
+          },
+          {
+            "x": 1.0,
+            "y": 0.1176
+          },
+          {
+            "x": 1.0,
+            "y": 0.125
+          },
+          {
+            "x": 1.0,
+            "y": 0.1333
+          },
+          {
+            "x": 1.0,
+            "y": 0.1538
+          },
+          {
+            "x": 1.0,
+            "y": 0.1667
+          },
+          {
+            "x": 1.0,
+            "y": 0.2857
+          },
+          {
+            "x": 1.0,
+            "y": 0.3333
+          },
+          {
+            "x": 1.0,
+            "y": 0.4
+          },
+          {
+            "x": 1.0,
+            "y": 0.5
+          },
+          {
+            "x": 1.0,
+            "y": 0.6667
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.5,
+            "y": 1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ]
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 3,488 minority instances in training partition (k_neighbors=4). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 2 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 1 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-benchmark-baseline",
+    "timestamp": "2026-11-18T12:00:00Z",
+    "datasetName": "European Cardholder Benchmark (Standard)",
+    "testSize": 0.2,
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 15000,
+    "modelsEvaluated": [
+      "xgboost",
+      "random-forest",
+      "logistic-regression",
+      "autoencoder",
+      "lstm"
+    ],
+    "results": {
+      "xgboost": {
+        "modelId": "xgboost",
+        "modelName": "XGBoost",
+        "precision": 0.884,
+        "recall": 0.826,
+        "f1Score": 0.854,
+        "rocAuc": 0.982,
+        "prAuc": 0.865,
+        "balancedAccuracy": 0.912,
+        "trainingTimeSec": 2.45,
+        "inferenceLatencyMs": 0.42,
+        "confusionMatrix": {
+          "tp": 21,
+          "fp": 3,
+          "tn": 2973,
+          "fn": 3
+        }
+      },
+      "random-forest": {
+        "modelId": "random-forest",
+        "modelName": "Random Forest",
+        "precision": 0.871,
+        "recall": 0.802,
+        "f1Score": 0.835,
+        "rocAuc": 0.978,
+        "prAuc": 0.841,
+        "balancedAccuracy": 0.899,
+        "trainingTimeSec": 4.8,
+        "inferenceLatencyMs": 2.15,
+        "confusionMatrix": {
+          "tp": 20,
+          "fp": 3,
+          "tn": 2973,
+          "fn": 4
+        }
+      },
+      "logistic-regression": {
+        "modelId": "logistic-regression",
+        "modelName": "Logistic Regression",
+        "precision": 0.68,
+        "recall": 0.742,
+        "f1Score": 0.71,
+        "rocAuc": 0.965,
+        "prAuc": 0.728,
+        "balancedAccuracy": 0.865,
+        "trainingTimeSec": 0.55,
+        "inferenceLatencyMs": 0.04,
+        "confusionMatrix": {
+          "tp": 18,
+          "fp": 8,
+          "tn": 2968,
+          "fn": 6
+        }
+      },
+      "autoencoder": {
+        "modelId": "autoencoder",
+        "modelName": "Autoencoder (Unsupervised)",
+        "precision": 0.692,
+        "recall": 0.761,
+        "f1Score": 0.725,
+        "rocAuc": 0.952,
+        "prAuc": 0.745,
+        "balancedAccuracy": 0.87,
+        "trainingTimeSec": 6.8,
+        "inferenceLatencyMs": 1.85,
+        "confusionMatrix": {
+          "tp": 19,
+          "fp": 8,
+          "tn": 2968,
+          "fn": 5
+        }
+      },
+      "lstm": {
+        "modelId": "lstm",
+        "modelName": "LSTM Recurrent Network",
+        "precision": 0.815,
+        "recall": 0.788,
+        "f1Score": 0.801,
+        "rocAuc": 0.971,
+        "prAuc": 0.812,
+        "balancedAccuracy": 0.89,
+        "trainingTimeSec": 14.2,
+        "inferenceLatencyMs": 6.8,
+        "confusionMatrix": {
+          "tp": 19,
+          "fp": 4,
+          "tn": 2972,
+          "fn": 5
+        }
+      }
+    }
+  }
+]
