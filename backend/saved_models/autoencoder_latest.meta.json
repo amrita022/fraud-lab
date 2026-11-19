@@ -1,1 +1,1 @@
-{"threshold": 1.5665419424866596, "mean_mse": 0.5850288332223992, "std_mse": 0.19494292327396845, "params": {"encoding_dim": 12, "hidden_dim": 20, "epochs": 15, "batch_size": 128, "learning_rate": 0.005, "percentile_threshold": 99.0}}
+{"threshold": 1.4186692383955466, "mean_mse": 0.6294369889504049, "std_mse": 0.20269638365443066, "params": {"encoding_dim": 12, "hidden_dim": 20, "epochs": 15, "batch_size": 128, "learning_rate": 0.005, "percentile_threshold": 99.0}}

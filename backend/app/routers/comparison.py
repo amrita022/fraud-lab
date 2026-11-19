@@ -55,8 +55,22 @@ def get_comparison_matrix(run_id: Optional[str] = Query(default=None)):
             "confusionMatrix": m_data.get("confusionMatrix", {})
         })
 
-    # Sort by PR-AUC descending
-    models_table.sort(key=lambda x: x["prAuc"], reverse=True)
+    # Multi-tier ranking:
+    # 1. PR-AUC (primary metric under extreme class imbalance)
+    # 2. F1-Score (balance of Precision and Recall at operational decision threshold)
+    # 3. Precision (minimizing false positive cardholder friction)
+    # 4. ROC-AUC (overall discriminative separation)
+    # 5. Inference Latency (computational efficiency in real-time scoring, lower is better)
+    models_table.sort(
+        key=lambda x: (
+            round(x.get("prAuc", 0.0), 4),
+            round(x.get("f1Score", 0.0), 4),
+            round(x.get("precision", 0.0), 4),
+            round(x.get("rocAuc", 0.0), 4),
+            -round(x.get("latencyMs", 999.0), 3)
+        ),
+        reverse=True
+    )
 
     # 2. Consolidated PR Curve Points for Recharts
     recall_steps = [0.0, 0.2, 0.4, 0.6, 0.8, 0.9, 1.0]
@@ -100,7 +114,21 @@ def get_comparison_matrix(run_id: Optional[str] = Query(default=None)):
         {"attribute": "Imbalance Robustness", **{m["modelId"]: min(100, int((m["prAuc"] * 0.6 + m["recall"] * 0.4) * 100)) for m in models_table}},
     ]
 
-    top_pr_auc = models_table[0]["modelId"] if models_table else "xgboost"
+    # Identify top performing model(s) and detect authentic ties
+    top_pr_auc_val = models_table[0]["prAuc"] if models_table else 0.0
+    pr_auc_tied = [m for m in models_table if abs(m.get("prAuc", 0.0) - top_pr_auc_val) < 1e-4]
+    
+    top_f1_val = max((m.get("f1Score", 0.0) for m in pr_auc_tied), default=0.0)
+    top_tied = [m for m in pr_auc_tied if abs(m.get("f1Score", 0.0) - top_f1_val) < 1e-4]
+    tied_ids = {m["modelId"] for m in top_tied}
+    is_tie = len(top_tied) > 1
+
+    for i, m in enumerate(models_table):
+        m["rank"] = i + 1
+        m["isTiedTop"] = is_tie and (m["modelId"] in tied_ids)
+
+    top_pr_auc = top_tied[0]["modelId"] if top_tied else "xgboost"
+    top_model_name = " & ".join(m["model"] for m in top_tied) if is_tie else (top_tied[0]["model"] if top_tied else "XGBoost")
     fastest = min(models_table, key=lambda x: x["latencyMs"])["modelId"] if models_table else "logistic-regression"
 
     return {
@@ -130,6 +158,11 @@ def get_comparison_matrix(run_id: Optional[str] = Query(default=None)):
         "radarData": radar_data,
         "benchmarkSummary": {
             "topPrAucModel": top_pr_auc,
+            "topModelName": top_model_name,
+            "topPrAuc": top_pr_auc_val,
+            "topF1Score": top_f1_val,
+            "isTie": is_tie,
+            "tiedModels": [m["modelId"] for m in top_tied],
             "fastestModel": fastest,
             "bestZeroDayModel": "autoencoder"
         }

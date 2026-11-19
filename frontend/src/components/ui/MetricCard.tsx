@@ -50,7 +50,13 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           <div className="h-8 w-24 bg-slate-800/50 rounded animate-pulse" />
         ) : (
           <div className="flex items-baseline gap-2">
-            <span className={`text-2xl font-semibold tracking-tight font-mono tabular-nums ${valueStyles[variant]}`}>
+            <span
+              className={`${
+                typeof displayValue === 'string' && displayValue.length > 13
+                  ? 'text-lg sm:text-xl'
+                  : 'text-2xl'
+              } font-semibold tracking-tight font-mono tabular-nums ${valueStyles[variant]}`}
+            >
               {displayValue}
             </span>
             {trend && (

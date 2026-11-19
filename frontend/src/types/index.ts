@@ -393,6 +393,8 @@ export interface ComparisonModelRow {
   zeroDay: number;
   color: string;
   confusionMatrix?: ConfusionMatrix;
+  rank?: number;
+  isTiedTop?: boolean;
 }
 
 export interface ComparisonMatrixResponse {
@@ -419,6 +421,11 @@ export interface ComparisonMatrixResponse {
   radarData: Array<{ attribute: string; [key: string]: any }>;
   benchmarkSummary: {
     topPrAucModel: string;
+    topModelName?: string;
+    topPrAuc?: number;
+    topF1Score?: number;
+    isTie?: boolean;
+    tiedModels?: string[];
     fastestModel: string;
     bestZeroDayModel: string;
   };

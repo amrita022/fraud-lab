@@ -91,24 +91,74 @@ export const Overview: React.FC = () => {
     { category: 'Emerging AI', implemented: 0, researchOnly: 2, models: 'GNN, Meta-Learning' },
   ];
 
-  // Compute best performing model based on PR-AUC across completed experiments
-  let topModelName = 'XGBoost';
-  let topModelPrAuc = 0.865;
+  const latestRun = experiments.length > 0 ? experiments[0] : null;
+
+  // Synchronized Best Model computation using the active latest experiment (latestRun)
+  // Multi-tier academic ranking:
+  // 1. PR-AUC (AUPRC - primary metric under extreme imbalance)
+  // 2. F1-Score (balance of Precision and Recall at operational decision threshold)
+  // 3. Precision (minimizing false positive cardholder friction)
+  // 4. ROC-AUC (overall separation power)
+  // 5. Inference Latency (real-time transaction speed)
+  let topModelDisplay = 'XGBoost';
+  let topModelSubtitle = 'PR-AUC: 0.865 (Baseline Benchmark)';
   let topModelRunId = '';
 
-  if (experiments.length > 0) {
-    for (const exp of experiments) {
-      for (const [mId, mData] of Object.entries(exp.results || {})) {
-        if (mData && mData.prAuc && mData.prAuc > topModelPrAuc) {
-          topModelPrAuc = mData.prAuc;
-          topModelName = mData.modelName || mId;
-          topModelRunId = exp.id;
+  if (latestRun && latestRun.results && Object.keys(latestRun.results).length > 0) {
+    topModelRunId = latestRun.id;
+    const modelEntries = Object.entries(latestRun.results).map(([id, data]) => ({
+      id,
+      name: data.modelName || id,
+      prAuc: typeof data.prAuc === 'number' ? data.prAuc : 0,
+      f1Score: typeof data.f1Score === 'number' ? data.f1Score : 0,
+      precision: typeof data.precision === 'number' ? data.precision : 0,
+      recall: typeof data.recall === 'number' ? data.recall : 0,
+      rocAuc: typeof data.rocAuc === 'number' ? data.rocAuc : 0,
+      latencyMs: typeof data.inferenceLatencyMs === 'number' ? data.inferenceLatencyMs : 999,
+    }));
+
+    // Find highest PR-AUC
+    const maxPrAuc = Math.max(...modelEntries.map((m) => m.prAuc));
+    const prAucWinners = modelEntries.filter((m) => Math.abs(m.prAuc - maxPrAuc) < 1e-4);
+
+    if (prAucWinners.length === 1) {
+      const winner = prAucWinners[0];
+      topModelDisplay = winner.name;
+      topModelSubtitle = `PR-AUC: ${winner.prAuc.toFixed(3)} (F1: ${winner.f1Score.toFixed(3)})`;
+    } else {
+      // Tie on PR-AUC -> Use F1-Score as secondary tie-breaker
+      const maxF1 = Math.max(...prAucWinners.map((m) => m.f1Score));
+      const f1Winners = prAucWinners.filter((m) => Math.abs(m.f1Score - maxF1) < 1e-4);
+
+      if (f1Winners.length === 1) {
+        const winner = f1Winners[0];
+        topModelDisplay = winner.name;
+        topModelSubtitle = `PR-AUC: ${winner.prAuc.toFixed(3)} (F1: ${winner.f1Score.toFixed(3)} • Tie-break)`;
+      } else {
+        // Tie on PR-AUC and F1 -> Use Precision as tertiary tie-breaker
+        const maxPrec = Math.max(...f1Winners.map((m) => m.precision));
+        const precWinners = f1Winners.filter((m) => Math.abs(m.precision - maxPrec) < 1e-4);
+
+        if (precWinners.length === 1) {
+          const winner = precWinners[0];
+          topModelDisplay = winner.name;
+          topModelSubtitle = `PR-AUC: ${winner.prAuc.toFixed(3)} (Prec: ${(winner.precision * 100).toFixed(1)}% • Tie-break)`;
+        } else {
+          // Authentic tie across all detection metrics (e.g. XGBoost & Random Forest)
+          precWinners.sort((a, b) => a.latencyMs - b.latencyMs);
+          const tiedNames = precWinners.map((m) => {
+            if (m.name.toLowerCase().includes('random forest')) return 'RF';
+            if (m.name.toLowerCase().includes('xgboost')) return 'XGB';
+            if (m.name.toLowerCase().includes('logistic regression')) return 'LR';
+            return m.name;
+          });
+
+          topModelDisplay = tiedNames.length <= 2 ? `${tiedNames.join(' & ')} (Tie)` : 'Multiple (Tie)';
+          topModelSubtitle = `PR-AUC: ${maxPrAuc.toFixed(3)} • F1: ${maxF1.toFixed(3)} (Tied 1st)`;
         }
       }
     }
   }
-
-  const latestRun = experiments.length > 0 ? experiments[0] : null;
 
   const workspaceCards = [
     {
@@ -221,8 +271,8 @@ export const Overview: React.FC = () => {
         />
         <MetricCard
           label="Best Model (PR-AUC)"
-          value={topModelName}
-          subtitle={`PR-AUC: ${topModelPrAuc.toFixed(3)} (Scale-Pos-Weight)`}
+          value={topModelDisplay}
+          subtitle={topModelSubtitle}
           icon={<Award className="w-4 h-4 text-amber-400" />}
           variant="accent"
           loading={loading}

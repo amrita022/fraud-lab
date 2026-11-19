@@ -239,7 +239,7 @@ export const ComparativeAnalysis: React.FC = () => {
       {/* 2. Performance Matrix Table */}
       <Card
         title="Performance Benchmark Matrix"
-        subtitle="Empirical evaluation on standardized test holdout (sorted by PR-AUC)"
+        subtitle="Empirical evaluation on standardized test holdout (ranked by PR-AUC & F1-Score)"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -262,6 +262,11 @@ export const ComparativeAnalysis: React.FC = () => {
                   <td className="py-3 font-sans font-medium text-slate-200 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: row.color }} />
                     <span>{row.model}</span>
+                    {row.isTiedTop && (
+                      <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 font-sans font-medium">
+                        Tied 1st
+                      </span>
+                    )}
                   </td>
                   <td className="py-3 font-sans text-slate-400">{row.category}</td>
                   <td className="py-3 text-sky-400 font-bold">
