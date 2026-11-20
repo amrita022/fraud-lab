@@ -14,7 +14,7 @@ Before commencing the presentation, ensure both servers are active.
 ```bash
 cd backend
 source venv/bin/activate
-python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 *Verification:* Navigate to `http://127.0.0.1:8000/docs` to show the interactive OpenAPI/Swagger documentation.
 
