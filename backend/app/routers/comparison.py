@@ -10,6 +10,8 @@ MODEL_COLORS = {
     "logistic-regression": "#F59E0B", # Amber
     "lstm": "#6366F1",              # Indigo
     "autoencoder": "#EC4899",       # Pink
+    "gnn": "#A855F7",               # Purple
+    "meta-learning": "#06B6D4",      # Cyan / Teal
 }
 
 MODEL_METADATA = {
@@ -18,6 +20,8 @@ MODEL_METADATA = {
     "logistic-regression": {"name": "Logistic Regression", "category": "Classical", "interpretability": 98, "zeroDay": 20},
     "lstm": {"name": "LSTM Recurrent", "category": "Deep Learning", "interpretability": 35, "zeroDay": 62},
     "autoencoder": {"name": "Autoencoder (MSE)", "category": "Deep Learning (Unsupervised)", "interpretability": 50, "zeroDay": 94},
+    "gnn": {"name": "Graph Neural Network (GCN)", "category": "Emerging AI (Geometric)", "interpretability": 48, "zeroDay": 70},
+    "meta-learning": {"name": "Prototypical Network (Few-Shot)", "category": "Emerging AI (Metric)", "interpretability": 55, "zeroDay": 88},
 }
 
 @router.get("/matrix")

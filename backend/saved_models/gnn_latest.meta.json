@@ -1,0 +1,17 @@
+{
+  "in_features": 30,
+  "hidden_dim": 48,
+  "k_neighbors": 5,
+  "dropout": 0.2,
+  "tuned_threshold": 0.14,
+  "hyperparameters": {
+    "architecture": "2-Layer Graph Convolutional Network (GCN)",
+    "graph_construction": "k-NN Latent Cosine Feature Similarity",
+    "k_neighbors": 5,
+    "hidden_dim": 48,
+    "dropout": 0.2,
+    "learning_rate": 0.01,
+    "epochs": 30,
+    "academic_note": "Edges denote PCA feature proximity, not literal entity relations."
+  }
+}

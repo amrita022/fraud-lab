@@ -1,0 +1,19 @@
+{
+  "in_features": 30,
+  "embedding_dim": 32,
+  "k_shot": 5,
+  "q_queries": 10,
+  "temperature": 1.0,
+  "tuned_threshold": 0.88,
+  "hyperparameters": {
+    "paradigm": "Few-Shot Metric Meta-Learning (Prototypical Networks)",
+    "encoder_architecture": "MLP [30 -> 64 -> 32] with BatchNorm",
+    "k_shot": 5,
+    "q_queries": 10,
+    "episodes": 40,
+    "metric": "Squared Euclidean Distance in Projected Latent Space",
+    "temperature_tau": 1.0,
+    "learning_rate": 0.005,
+    "academic_note": "Prototypical Network centroid metric learning; explicitly not MAML."
+  }
+}

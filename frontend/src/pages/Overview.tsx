@@ -88,7 +88,7 @@ export const Overview: React.FC = () => {
   const modelCategoryData = [
     { category: 'Classical ML', implemented: 3, researchOnly: 0, models: 'LR, RF, XGBoost' },
     { category: 'Deep Learning', implemented: 2, researchOnly: 0, models: 'Autoencoder, LSTM' },
-    { category: 'Emerging AI', implemented: 0, researchOnly: 2, models: 'GNN, Meta-Learning' },
+    { category: 'Emerging AI', implemented: 2, researchOnly: 0, models: 'GNN, ProtoNet' },
   ];
 
   const latestRun = experiments.length > 0 ? experiments[0] : null;
@@ -264,8 +264,8 @@ export const Overview: React.FC = () => {
         />
         <MetricCard
           label="Implemented Models"
-          value="5 Core"
-          subtitle="2 Research-Only extensions"
+          value="7 Core"
+          subtitle="All Classical, DL & Emerging live"
           icon={<Cpu className="w-4 h-4" />}
           loading={loading}
         />

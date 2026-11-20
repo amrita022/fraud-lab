@@ -156,11 +156,6 @@ def get_model_info(model_id: str):
 
 @router.post("/{model_id}/train")
 def train_model(model_id: str, payload: TrainSingleModelPayload):
-    if model_id in ["gnn", "meta-learning"]:
-        raise HTTPException(
-            status_code=400,
-            detail=f"{model_id.upper()} is categorized as an Emerging AI research extension. Tabular anonymized benchmarks lack entity relational graphs (merchant IDs, cardholder nodes, IP topology) required for authentic empirical evaluation."
-        )
     try:
         job = training_manager.start_training_job(
             model_id=model_id,

@@ -44,6 +44,8 @@ export const Experiments: React.FC = () => {
     { id: 'xgboost', name: 'XGBoost', cat: 'Classical' },
     { id: 'autoencoder', name: 'Autoencoder (Unsupervised)', cat: 'Deep Learning' },
     { id: 'lstm', name: 'LSTM Recurrent Net', cat: 'Deep Learning' },
+    { id: 'gnn', name: 'Graph Neural Network (GCN)', cat: 'Emerging AI' },
+    { id: 'meta-learning', name: 'Prototypical Network', cat: 'Emerging AI' },
   ];
 
   useEffect(() => {

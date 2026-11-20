@@ -1,5 +1,3961 @@
 [
   {
+    "id": "exp-20261121-015328",
+    "timestamp": "2026-11-21T01:53:28.891128Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 16957,
+    "modelsEvaluated": [
+      "logistic-regression",
+      "random-forest",
+      "xgboost",
+      "autoencoder",
+      "lstm",
+      "gnn",
+      "meta-learning"
+    ],
+    "results": {
+      "logistic-regression": {
+        "modelId": "logistic-regression",
+        "modelName": "Logistic Regression",
+        "category": "CLASSICAL",
+        "accuracy": 0.9995,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1Score": 0.8571,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.9997,
+        "decisionThreshold": 0.1,
+        "trainingTimeSec": 0.018,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 3,
+          "fp": 1,
+          "tn": 1994,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.3333
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0015
+          },
+          {
+            "x": 1.0,
+            "y": 0.0016
+          },
+          {
+            "x": 1.0,
+            "y": 0.0017
+          },
+          {
+            "x": 1.0,
+            "y": 0.0019
+          },
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0028
+          },
+          {
+            "x": 1.0,
+            "y": 0.0032
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0045
+          },
+          {
+            "x": 1.0,
+            "y": 0.0056
+          },
+          {
+            "x": 1.0,
+            "y": 0.0075
+          },
+          {
+            "x": 1.0,
+            "y": 0.0112
+          },
+          {
+            "x": 1.0,
+            "y": 0.0221
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.95%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "random_state": 42
+        },
+        "featureImportance": [
+          {
+            "feature": "V14",
+            "importance": 1.6072,
+            "rawCoefficient": -1.6072,
+            "oddsRatio": 0.2005,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V17",
+            "importance": 1.3382,
+            "rawCoefficient": -1.3382,
+            "oddsRatio": 0.2623,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V4",
+            "importance": 1.0717,
+            "rawCoefficient": 1.0717,
+            "oddsRatio": 2.9204,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V11",
+            "importance": 0.9723,
+            "rawCoefficient": 0.9723,
+            "oddsRatio": 2.6441,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V12",
+            "importance": 0.9067,
+            "rawCoefficient": -0.9067,
+            "oddsRatio": 0.4038,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V10",
+            "importance": 0.7456,
+            "rawCoefficient": -0.7456,
+            "oddsRatio": 0.4745,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V1",
+            "importance": 0.4339,
+            "rawCoefficient": 0.4339,
+            "oddsRatio": 1.5433,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V16",
+            "importance": 0.3497,
+            "rawCoefficient": -0.3497,
+            "oddsRatio": 0.7049,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V2",
+            "importance": 0.3279,
+            "rawCoefficient": -0.3279,
+            "oddsRatio": 0.7205,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V25",
+            "importance": 0.3147,
+            "rawCoefficient": -0.3147,
+            "oddsRatio": 0.73,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V23",
+            "importance": 0.238,
+            "rawCoefficient": 0.238,
+            "oddsRatio": 1.2687,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V21",
+            "importance": 0.1948,
+            "rawCoefficient": 0.1948,
+            "oddsRatio": 1.2151,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V13",
+            "importance": 0.1773,
+            "rawCoefficient": -0.1773,
+            "oddsRatio": 0.8375,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V24",
+            "importance": 0.166,
+            "rawCoefficient": -0.166,
+            "oddsRatio": 0.847,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V5",
+            "importance": 0.1641,
+            "rawCoefficient": -0.1641,
+            "oddsRatio": 0.8487,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V6",
+            "importance": 0.1444,
+            "rawCoefficient": -0.1444,
+            "oddsRatio": 0.8655,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V3",
+            "importance": 0.1393,
+            "rawCoefficient": -0.1393,
+            "oddsRatio": 0.87,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V18",
+            "importance": 0.1296,
+            "rawCoefficient": -0.1296,
+            "oddsRatio": 0.8785,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V22",
+            "importance": 0.1129,
+            "rawCoefficient": 0.1129,
+            "oddsRatio": 1.1195,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V26",
+            "importance": 0.1078,
+            "rawCoefficient": 0.1078,
+            "oddsRatio": 1.1138,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V28",
+            "importance": 0.1048,
+            "rawCoefficient": -0.1048,
+            "oddsRatio": 0.9005,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V15",
+            "importance": 0.0943,
+            "rawCoefficient": -0.0943,
+            "oddsRatio": 0.91,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V7",
+            "importance": 0.091,
+            "rawCoefficient": -0.091,
+            "oddsRatio": 0.913,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "Time",
+            "importance": 0.0648,
+            "rawCoefficient": 0.0648,
+            "oddsRatio": 1.067,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V9",
+            "importance": 0.0637,
+            "rawCoefficient": -0.0637,
+            "oddsRatio": 0.9383,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "Amount",
+            "importance": 0.0551,
+            "rawCoefficient": 0.0551,
+            "oddsRatio": 1.0566,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V20",
+            "importance": 0.0534,
+            "rawCoefficient": 0.0534,
+            "oddsRatio": 1.0548,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V19",
+            "importance": 0.0151,
+            "rawCoefficient": -0.0151,
+            "oddsRatio": 0.985,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V8",
+            "importance": 0.009,
+            "rawCoefficient": -0.009,
+            "oddsRatio": 0.991,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V27",
+            "importance": 0.0059,
+            "rawCoefficient": 0.0059,
+            "oddsRatio": 1.0059,
+            "direction": "Risk Amplifier (Positive)"
+          }
+        ]
+      },
+      "random-forest": {
+        "modelId": "random-forest",
+        "modelName": "Random Forest",
+        "category": "CLASSICAL",
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1Score": 1.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 1.0,
+        "decisionThreshold": 0.1,
+        "trainingTimeSec": 0.336,
+        "inferenceLatencyMs": 0.007,
+        "confusionMatrix": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 1995,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.3333
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.002,
+            "y": 1.0
+          },
+          {
+            "x": 0.003,
+            "y": 1.0
+          },
+          {
+            "x": 0.005,
+            "y": 1.0
+          },
+          {
+            "x": 0.0065,
+            "y": 1.0
+          },
+          {
+            "x": 0.0105,
+            "y": 1.0
+          },
+          {
+            "x": 0.019,
+            "y": 1.0
+          },
+          {
+            "x": 0.0195,
+            "y": 1.0
+          },
+          {
+            "x": 0.0211,
+            "y": 1.0
+          },
+          {
+            "x": 0.0216,
+            "y": 1.0
+          },
+          {
+            "x": 0.0231,
+            "y": 1.0
+          },
+          {
+            "x": 0.0241,
+            "y": 1.0
+          },
+          {
+            "x": 0.0281,
+            "y": 1.0
+          },
+          {
+            "x": 0.0296,
+            "y": 1.0
+          },
+          {
+            "x": 0.0306,
+            "y": 1.0
+          },
+          {
+            "x": 0.0321,
+            "y": 1.0
+          },
+          {
+            "x": 0.0336,
+            "y": 1.0
+          },
+          {
+            "x": 0.0341,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0015
+          },
+          {
+            "x": 1.0,
+            "y": 0.0429
+          },
+          {
+            "x": 1.0,
+            "y": 0.0455
+          },
+          {
+            "x": 1.0,
+            "y": 0.0469
+          },
+          {
+            "x": 1.0,
+            "y": 0.0492
+          },
+          {
+            "x": 1.0,
+            "y": 0.0508
+          },
+          {
+            "x": 1.0,
+            "y": 0.06
+          },
+          {
+            "x": 1.0,
+            "y": 0.0652
+          },
+          {
+            "x": 1.0,
+            "y": 0.0714
+          },
+          {
+            "x": 1.0,
+            "y": 0.125
+          },
+          {
+            "x": 1.0,
+            "y": 0.1364
+          },
+          {
+            "x": 1.0,
+            "y": 0.15
+          },
+          {
+            "x": 1.0,
+            "y": 0.1667
+          },
+          {
+            "x": 1.0,
+            "y": 0.1875
+          },
+          {
+            "x": 1.0,
+            "y": 0.25
+          },
+          {
+            "x": 1.0,
+            "y": 0.3
+          },
+          {
+            "x": 1.0,
+            "y": 0.4286
+          },
+          {
+            "x": 1.0,
+            "y": 0.6
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.3333,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 100.00%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "n_estimators": 100,
+          "max_depth": 12,
+          "class_weight": "balanced_subsample",
+          "min_samples_split": 4,
+          "min_samples_leaf": 2,
+          "random_state": 42
+        },
+        "featureImportance": [
+          {
+            "feature": "V14",
+            "importance": 0.2632,
+            "percentage": 26.32,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V17",
+            "importance": 0.185,
+            "percentage": 18.5,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V12",
+            "importance": 0.1315,
+            "percentage": 13.15,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V4",
+            "importance": 0.1147,
+            "percentage": 11.47,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V11",
+            "importance": 0.1053,
+            "percentage": 10.53,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V10",
+            "importance": 0.0878,
+            "percentage": 8.78,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "Amount",
+            "importance": 0.0299,
+            "percentage": 2.99,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V16",
+            "importance": 0.0252,
+            "percentage": 2.52,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V23",
+            "importance": 0.0207,
+            "percentage": 2.07,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V25",
+            "importance": 0.0104,
+            "percentage": 1.04,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V3",
+            "importance": 0.0085,
+            "percentage": 0.85,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V5",
+            "importance": 0.0035,
+            "percentage": 0.35,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V13",
+            "importance": 0.0028,
+            "percentage": 0.28,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V1",
+            "importance": 0.0027,
+            "percentage": 0.27,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V27",
+            "importance": 0.0015,
+            "percentage": 0.15,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V20",
+            "importance": 0.0013,
+            "percentage": 0.13,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V2",
+            "importance": 0.0011,
+            "percentage": 0.11,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V21",
+            "importance": 0.0011,
+            "percentage": 0.11,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V8",
+            "importance": 0.001,
+            "percentage": 0.1,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V6",
+            "importance": 0.0006,
+            "percentage": 0.06,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V7",
+            "importance": 0.0005,
+            "percentage": 0.05,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V15",
+            "importance": 0.0003,
+            "percentage": 0.03,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V18",
+            "importance": 0.0003,
+            "percentage": 0.03,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V22",
+            "importance": 0.0003,
+            "percentage": 0.03,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V28",
+            "importance": 0.0003,
+            "percentage": 0.03,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V9",
+            "importance": 0.0002,
+            "percentage": 0.02,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V24",
+            "importance": 0.0001,
+            "percentage": 0.01,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "Time",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V19",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V26",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          }
+        ]
+      },
+      "xgboost": {
+        "modelId": "xgboost",
+        "modelName": "XGBoost",
+        "category": "CLASSICAL",
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1Score": 1.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 1.0,
+        "decisionThreshold": 0.1,
+        "trainingTimeSec": 0.141,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 1995,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.009,
+            "y": 1.0
+          },
+          {
+            "x": 0.0251,
+            "y": 1.0
+          },
+          {
+            "x": 0.0481,
+            "y": 1.0
+          },
+          {
+            "x": 0.0612,
+            "y": 1.0
+          },
+          {
+            "x": 0.0732,
+            "y": 1.0
+          },
+          {
+            "x": 0.0852,
+            "y": 1.0
+          },
+          {
+            "x": 0.0932,
+            "y": 1.0
+          },
+          {
+            "x": 0.1173,
+            "y": 1.0
+          },
+          {
+            "x": 0.1278,
+            "y": 1.0
+          },
+          {
+            "x": 0.1373,
+            "y": 1.0
+          },
+          {
+            "x": 0.1734,
+            "y": 1.0
+          },
+          {
+            "x": 0.2276,
+            "y": 1.0
+          },
+          {
+            "x": 0.2481,
+            "y": 1.0
+          },
+          {
+            "x": 0.2612,
+            "y": 1.0
+          },
+          {
+            "x": 0.3724,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0015
+          },
+          {
+            "x": 1.0,
+            "y": 0.0055
+          },
+          {
+            "x": 1.0,
+            "y": 0.0061
+          },
+          {
+            "x": 1.0,
+            "y": 0.0084
+          },
+          {
+            "x": 1.0,
+            "y": 0.0108
+          },
+          {
+            "x": 1.0,
+            "y": 0.0124
+          },
+          {
+            "x": 1.0,
+            "y": 0.0132
+          },
+          {
+            "x": 1.0,
+            "y": 0.0173
+          },
+          {
+            "x": 1.0,
+            "y": 0.0201
+          },
+          {
+            "x": 1.0,
+            "y": 0.0261
+          },
+          {
+            "x": 1.0,
+            "y": 0.0291
+          },
+          {
+            "x": 1.0,
+            "y": 0.0455
+          },
+          {
+            "x": 1.0,
+            "y": 0.06
+          },
+          {
+            "x": 1.0,
+            "y": 0.0789
+          },
+          {
+            "x": 1.0,
+            "y": 0.1154
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          },
+          {
+            "x": 0.6667,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 100.00%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "n_estimators": 120,
+          "max_depth": 5,
+          "learning_rate": 0.08,
+          "scale_pos_weight": null,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "random_state": 42,
+          "computed_scale_pos_weight": 1.0
+        },
+        "featureImportance": [
+          {
+            "feature": "V14",
+            "importance": 0.6859,
+            "percentage": 68.59,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V17",
+            "importance": 0.1799,
+            "percentage": 17.99,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V11",
+            "importance": 0.08,
+            "percentage": 8.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V12",
+            "importance": 0.0288,
+            "percentage": 2.88,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V4",
+            "importance": 0.0152,
+            "percentage": 1.52,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "Time",
+            "importance": 0.0051,
+            "percentage": 0.51,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V10",
+            "importance": 0.0036,
+            "percentage": 0.36,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "Amount",
+            "importance": 0.0004,
+            "percentage": 0.04,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V20",
+            "importance": 0.0003,
+            "percentage": 0.03,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V16",
+            "importance": 0.0002,
+            "percentage": 0.02,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V21",
+            "importance": 0.0002,
+            "percentage": 0.02,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V22",
+            "importance": 0.0002,
+            "percentage": 0.02,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V28",
+            "importance": 0.0002,
+            "percentage": 0.02,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V1",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V2",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V3",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V5",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V6",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V7",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V8",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V9",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V13",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V15",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V18",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V19",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V23",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V24",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V25",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V26",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V27",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          }
+        ]
+      },
+      "autoencoder": {
+        "modelId": "autoencoder",
+        "modelName": "Autoencoder (Unsupervised Anomaly)",
+        "category": "DEEP_LEARNING",
+        "accuracy": 0.9975,
+        "precision": 0.375,
+        "recall": 1.0,
+        "f1Score": 0.5455,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.9987,
+        "decisionThreshold": 1.3876,
+        "trainingTimeSec": 1.412,
+        "inferenceLatencyMs": 0.022,
+        "confusionMatrix": {
+          "tp": 3,
+          "fp": 5,
+          "tn": 1990,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.3333
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0015
+          },
+          {
+            "x": 1.0,
+            "y": 0.0016
+          },
+          {
+            "x": 1.0,
+            "y": 0.0017
+          },
+          {
+            "x": 1.0,
+            "y": 0.0019
+          },
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0028
+          },
+          {
+            "x": 1.0,
+            "y": 0.0032
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0045
+          },
+          {
+            "x": 1.0,
+            "y": 0.0056
+          },
+          {
+            "x": 1.0,
+            "y": 0.0075
+          },
+          {
+            "x": 1.0,
+            "y": 0.0112
+          },
+          {
+            "x": 1.0,
+            "y": 0.0221
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Autoencoder achieves 99.75% accuracy with an unsupervised anomaly threshold of 1.3876. PR-AUC is 1.0000 and Recall is 100.0%, capturing anomalies without relying on fraud labels during training.",
+        "hyperparameters": {
+          "encoding_dim": 12,
+          "hidden_dim": 20,
+          "epochs": 15,
+          "batch_size": 128,
+          "learning_rate": 0.005,
+          "percentile_threshold": 99.0
+        },
+        "featureImportance": [],
+        "reconstructionAnalysis": {
+          "threshold": 1.3876,
+          "legitimateDistribution": {
+            "count": 1995,
+            "meanMSE": 0.625,
+            "medianMSE": 0.6009,
+            "p95MSE": 0.9926,
+            "maxMSE": 1.5329
+          },
+          "fraudulentDistribution": {
+            "count": 3,
+            "meanMSE": 2.9576,
+            "medianMSE": 3.076,
+            "p95MSE": 3.086,
+            "maxMSE": 3.0871
+          },
+          "separationFactor": 4.73,
+          "interpretation": "Legitimate transactions conform to the learned compression subspace (low MSE), while fraudulent transactions deviate substantially (high MSE), confirming label-free anomaly detection capability."
+        }
+      },
+      "lstm": {
+        "modelId": "lstm",
+        "modelName": "LSTM Recurrent Network",
+        "category": "DEEP_LEARNING",
+        "accuracy": 0.997,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1Score": 0.5,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.9985,
+        "decisionThreshold": 0.1,
+        "trainingTimeSec": 2.809,
+        "inferenceLatencyMs": 0.025,
+        "confusionMatrix": {
+          "tp": 3,
+          "fp": 6,
+          "tn": 1989,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.3333
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0015
+          },
+          {
+            "x": 1.0,
+            "y": 0.0016
+          },
+          {
+            "x": 1.0,
+            "y": 0.0017
+          },
+          {
+            "x": 1.0,
+            "y": 0.0019
+          },
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0028
+          },
+          {
+            "x": 1.0,
+            "y": 0.0032
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0045
+          },
+          {
+            "x": 1.0,
+            "y": 0.0056
+          },
+          {
+            "x": 1.0,
+            "y": 0.0075
+          },
+          {
+            "x": 1.0,
+            "y": 0.0112
+          },
+          {
+            "x": 1.0,
+            "y": 0.0221
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.70%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "sequence_length": 4,
+          "hidden_units": 32,
+          "epochs": 12,
+          "batch_size": 128,
+          "learning_rate": 0.003,
+          "dropout": 0.2
+        },
+        "featureImportance": []
+      },
+      "gnn": {
+        "modelId": "gnn",
+        "modelName": "Graph Neural Network (GCN)",
+        "category": "EMERGING_AI",
+        "accuracy": 0.998,
+        "precision": 0.4286,
+        "recall": 1.0,
+        "f1Score": 0.6,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.999,
+        "decisionThreshold": 0.14,
+        "trainingTimeSec": 1.038,
+        "inferenceLatencyMs": 0.097,
+        "confusionMatrix": {
+          "tp": 3,
+          "fp": 4,
+          "tn": 1991,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.3333
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0015
+          },
+          {
+            "x": 1.0,
+            "y": 0.0016
+          },
+          {
+            "x": 1.0,
+            "y": 0.0017
+          },
+          {
+            "x": 1.0,
+            "y": 0.0019
+          },
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0028
+          },
+          {
+            "x": 1.0,
+            "y": 0.0032
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0045
+          },
+          {
+            "x": 1.0,
+            "y": 0.0056
+          },
+          {
+            "x": 1.0,
+            "y": 0.0075
+          },
+          {
+            "x": 1.0,
+            "y": 0.0112
+          },
+          {
+            "x": 1.0,
+            "y": 0.0221
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.80%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "architecture": "2-Layer Graph Convolutional Network (GCN)",
+          "graph_construction": "k-NN Latent Cosine Feature Similarity",
+          "k_neighbors": 5,
+          "hidden_dim": 48,
+          "dropout": 0.2,
+          "learning_rate": 0.01,
+          "epochs": 30,
+          "academic_note": "Edges denote PCA feature proximity, not literal entity relations."
+        },
+        "featureImportance": []
+      },
+      "meta-learning": {
+        "modelId": "meta-learning",
+        "modelName": "Prototypical Network (Few-Shot)",
+        "category": "EMERGING_AI",
+        "accuracy": 0.9965,
+        "precision": 0.3,
+        "recall": 1.0,
+        "f1Score": 0.4615,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.9982,
+        "decisionThreshold": 0.88,
+        "trainingTimeSec": 0.696,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 3,
+          "fp": 7,
+          "tn": 1988,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0015
+          },
+          {
+            "x": 1.0,
+            "y": 0.0016
+          },
+          {
+            "x": 1.0,
+            "y": 0.0017
+          },
+          {
+            "x": 1.0,
+            "y": 0.0019
+          },
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0028
+          },
+          {
+            "x": 1.0,
+            "y": 0.0032
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0045
+          },
+          {
+            "x": 1.0,
+            "y": 0.0056
+          },
+          {
+            "x": 1.0,
+            "y": 0.0075
+          },
+          {
+            "x": 1.0,
+            "y": 0.0112
+          },
+          {
+            "x": 1.0,
+            "y": 0.0221
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.65%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "paradigm": "Few-Shot Metric Meta-Learning (Prototypical Networks)",
+          "encoder_architecture": "MLP [30 -> 64 -> 32] with BatchNorm",
+          "k_shot": 5,
+          "q_queries": 10,
+          "episodes": 40,
+          "metric": "Squared Euclidean Distance in Projected Latent Space",
+          "temperature_tau": 1.0,
+          "learning_rate": 0.005,
+          "academic_note": "Prototypical Network centroid metric learning; explicitly not MAML."
+        },
+        "featureImportance": []
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 6,968 minority instances in training partition (k_neighbors=5). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 3 real frauds (0.1502%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 2 real frauds (0.2002%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-20261121-014311",
+    "timestamp": "2026-11-21T01:43:11.548845Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 8486,
+    "modelsEvaluated": [
+      "logistic-regression",
+      "random-forest",
+      "xgboost",
+      "autoencoder",
+      "lstm",
+      "gnn",
+      "meta-learning"
+    ],
+    "results": {
+      "logistic-regression": {
+        "modelId": "logistic-regression",
+        "modelName": "Logistic Regression",
+        "category": "CLASSICAL",
+        "accuracy": 0.999,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1Score": 0.8,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.9995,
+        "decisionThreshold": 0.1,
+        "trainingTimeSec": 0.012,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 2,
+          "fp": 1,
+          "tn": 997,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.90%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "random_state": 42
+        },
+        "featureImportance": [
+          {
+            "feature": "V14",
+            "importance": 1.1214,
+            "rawCoefficient": -1.1214,
+            "oddsRatio": 0.3258,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V17",
+            "importance": 1.0707,
+            "rawCoefficient": -1.0707,
+            "oddsRatio": 0.3428,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V4",
+            "importance": 1.0577,
+            "rawCoefficient": 1.0577,
+            "oddsRatio": 2.8799,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V12",
+            "importance": 0.912,
+            "rawCoefficient": -0.912,
+            "oddsRatio": 0.4017,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V11",
+            "importance": 0.6966,
+            "rawCoefficient": 0.6966,
+            "oddsRatio": 2.007,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V10",
+            "importance": 0.5991,
+            "rawCoefficient": -0.5991,
+            "oddsRatio": 0.5493,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V23",
+            "importance": 0.3352,
+            "rawCoefficient": 0.3352,
+            "oddsRatio": 1.3982,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V24",
+            "importance": 0.3222,
+            "rawCoefficient": -0.3222,
+            "oddsRatio": 0.7246,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V7",
+            "importance": 0.2965,
+            "rawCoefficient": -0.2965,
+            "oddsRatio": 0.7435,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V13",
+            "importance": 0.2636,
+            "rawCoefficient": -0.2636,
+            "oddsRatio": 0.7683,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V16",
+            "importance": 0.228,
+            "rawCoefficient": -0.228,
+            "oddsRatio": 0.7961,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V3",
+            "importance": 0.1783,
+            "rawCoefficient": 0.1783,
+            "oddsRatio": 1.1952,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V6",
+            "importance": 0.1753,
+            "rawCoefficient": 0.1753,
+            "oddsRatio": 1.1916,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V19",
+            "importance": 0.1717,
+            "rawCoefficient": -0.1717,
+            "oddsRatio": 0.8422,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "Time",
+            "importance": 0.1255,
+            "rawCoefficient": -0.1255,
+            "oddsRatio": 0.8821,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V20",
+            "importance": 0.1195,
+            "rawCoefficient": -0.1195,
+            "oddsRatio": 0.8874,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V26",
+            "importance": 0.1145,
+            "rawCoefficient": -0.1145,
+            "oddsRatio": 0.8919,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "Amount",
+            "importance": 0.1057,
+            "rawCoefficient": 0.1057,
+            "oddsRatio": 1.1115,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V15",
+            "importance": 0.1019,
+            "rawCoefficient": -0.1019,
+            "oddsRatio": 0.9031,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V22",
+            "importance": 0.0943,
+            "rawCoefficient": -0.0943,
+            "oddsRatio": 0.91,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V1",
+            "importance": 0.0936,
+            "rawCoefficient": 0.0936,
+            "oddsRatio": 1.0981,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V27",
+            "importance": 0.0876,
+            "rawCoefficient": 0.0876,
+            "oddsRatio": 1.0915,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V2",
+            "importance": 0.0874,
+            "rawCoefficient": -0.0874,
+            "oddsRatio": 0.9163,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V25",
+            "importance": 0.0854,
+            "rawCoefficient": -0.0854,
+            "oddsRatio": 0.9181,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V21",
+            "importance": 0.0593,
+            "rawCoefficient": -0.0593,
+            "oddsRatio": 0.9424,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V5",
+            "importance": 0.0316,
+            "rawCoefficient": 0.0316,
+            "oddsRatio": 1.0321,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V8",
+            "importance": 0.0288,
+            "rawCoefficient": 0.0288,
+            "oddsRatio": 1.0292,
+            "direction": "Risk Amplifier (Positive)"
+          },
+          {
+            "feature": "V18",
+            "importance": 0.0194,
+            "rawCoefficient": -0.0194,
+            "oddsRatio": 0.9808,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V9",
+            "importance": 0.0146,
+            "rawCoefficient": -0.0146,
+            "oddsRatio": 0.9855,
+            "direction": "Risk Reducer (Negative)"
+          },
+          {
+            "feature": "V28",
+            "importance": 0.0046,
+            "rawCoefficient": 0.0046,
+            "oddsRatio": 1.0046,
+            "direction": "Risk Amplifier (Positive)"
+          }
+        ]
+      },
+      "random-forest": {
+        "modelId": "random-forest",
+        "modelName": "Random Forest",
+        "category": "CLASSICAL",
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1Score": 1.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 1.0,
+        "decisionThreshold": 0.15,
+        "trainingTimeSec": 0.205,
+        "inferenceLatencyMs": 0.015,
+        "confusionMatrix": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 998,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.006,
+            "y": 1.0
+          },
+          {
+            "x": 0.008,
+            "y": 1.0
+          },
+          {
+            "x": 0.01,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.1667
+          },
+          {
+            "x": 1.0,
+            "y": 0.1818
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          },
+          {
+            "x": 1.0,
+            "y": 0.25
+          },
+          {
+            "x": 1.0,
+            "y": 0.2857
+          },
+          {
+            "x": 1.0,
+            "y": 0.3333
+          },
+          {
+            "x": 1.0,
+            "y": 0.4
+          },
+          {
+            "x": 1.0,
+            "y": 0.5
+          },
+          {
+            "x": 1.0,
+            "y": 0.6667
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.5,
+            "y": 1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 100.00%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "n_estimators": 100,
+          "max_depth": 12,
+          "class_weight": "balanced_subsample",
+          "min_samples_split": 4,
+          "min_samples_leaf": 2,
+          "random_state": 42
+        },
+        "featureImportance": [
+          {
+            "feature": "V17",
+            "importance": 0.2179,
+            "percentage": 21.79,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V14",
+            "importance": 0.162,
+            "percentage": 16.2,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V4",
+            "importance": 0.1552,
+            "percentage": 15.52,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V12",
+            "importance": 0.1393,
+            "percentage": 13.93,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "Amount",
+            "importance": 0.0924,
+            "percentage": 9.24,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V11",
+            "importance": 0.0844,
+            "percentage": 8.44,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V10",
+            "importance": 0.0604,
+            "percentage": 6.04,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V23",
+            "importance": 0.0286,
+            "percentage": 2.86,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V24",
+            "importance": 0.0163,
+            "percentage": 1.63,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V19",
+            "importance": 0.013,
+            "percentage": 1.3,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V27",
+            "importance": 0.012,
+            "percentage": 1.2,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V9",
+            "importance": 0.0048,
+            "percentage": 0.48,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V3",
+            "importance": 0.0044,
+            "percentage": 0.44,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V1",
+            "importance": 0.0027,
+            "percentage": 0.27,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V8",
+            "importance": 0.0022,
+            "percentage": 0.22,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V16",
+            "importance": 0.0015,
+            "percentage": 0.15,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V26",
+            "importance": 0.0012,
+            "percentage": 0.12,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V6",
+            "importance": 0.0008,
+            "percentage": 0.08,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V13",
+            "importance": 0.0008,
+            "percentage": 0.08,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "Time",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V2",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V5",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V7",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V15",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V18",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V20",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V21",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V22",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V25",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          },
+          {
+            "feature": "V28",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Mean Decrease in Impurity (Gini)"
+          }
+        ]
+      },
+      "xgboost": {
+        "modelId": "xgboost",
+        "modelName": "XGBoost",
+        "category": "CLASSICAL",
+        "accuracy": 0.999,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1Score": 0.6667,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.75,
+        "decisionThreshold": 0.1,
+        "trainingTimeSec": 0.074,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 998,
+          "fn": 1
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.002,
+            "y": 1.0
+          },
+          {
+            "x": 0.003,
+            "y": 1.0
+          },
+          {
+            "x": 0.009,
+            "y": 1.0
+          },
+          {
+            "x": 0.01,
+            "y": 1.0
+          },
+          {
+            "x": 0.013,
+            "y": 1.0
+          },
+          {
+            "x": 0.016,
+            "y": 1.0
+          },
+          {
+            "x": 0.02,
+            "y": 1.0
+          },
+          {
+            "x": 0.022,
+            "y": 1.0
+          },
+          {
+            "x": 0.0291,
+            "y": 1.0
+          },
+          {
+            "x": 0.0301,
+            "y": 1.0
+          },
+          {
+            "x": 0.0591,
+            "y": 1.0
+          },
+          {
+            "x": 0.0611,
+            "y": 1.0
+          },
+          {
+            "x": 0.1242,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0159
+          },
+          {
+            "x": 1.0,
+            "y": 0.0317
+          },
+          {
+            "x": 1.0,
+            "y": 0.0323
+          },
+          {
+            "x": 1.0,
+            "y": 0.0328
+          },
+          {
+            "x": 1.0,
+            "y": 0.0625
+          },
+          {
+            "x": 1.0,
+            "y": 0.0645
+          },
+          {
+            "x": 1.0,
+            "y": 0.0833
+          },
+          {
+            "x": 1.0,
+            "y": 0.087
+          },
+          {
+            "x": 1.0,
+            "y": 0.0909
+          },
+          {
+            "x": 1.0,
+            "y": 0.1111
+          },
+          {
+            "x": 1.0,
+            "y": 0.1176
+          },
+          {
+            "x": 1.0,
+            "y": 0.125
+          },
+          {
+            "x": 1.0,
+            "y": 0.1333
+          },
+          {
+            "x": 1.0,
+            "y": 0.1667
+          },
+          {
+            "x": 1.0,
+            "y": 0.1818
+          },
+          {
+            "x": 1.0,
+            "y": 0.4
+          },
+          {
+            "x": 1.0,
+            "y": 0.5
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "x": 0.5,
+            "y": 1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.90%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (50.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "n_estimators": 120,
+          "max_depth": 5,
+          "learning_rate": 0.08,
+          "scale_pos_weight": null,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "random_state": 42,
+          "computed_scale_pos_weight": 1.0
+        },
+        "featureImportance": [
+          {
+            "feature": "V17",
+            "importance": 0.4501,
+            "percentage": 45.01,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V4",
+            "importance": 0.3059,
+            "percentage": 30.59,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V12",
+            "importance": 0.1976,
+            "percentage": 19.76,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V14",
+            "importance": 0.0242,
+            "percentage": 2.42,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V11",
+            "importance": 0.0194,
+            "percentage": 1.94,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "Amount",
+            "importance": 0.0015,
+            "percentage": 0.15,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V8",
+            "importance": 0.0003,
+            "percentage": 0.03,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V19",
+            "importance": 0.0003,
+            "percentage": 0.03,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V9",
+            "importance": 0.0002,
+            "percentage": 0.02,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V10",
+            "importance": 0.0002,
+            "percentage": 0.02,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V16",
+            "importance": 0.0002,
+            "percentage": 0.02,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V23",
+            "importance": 0.0001,
+            "percentage": 0.01,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "Time",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V1",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V2",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V3",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V5",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V6",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V7",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V13",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V15",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V18",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V20",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V21",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V22",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V24",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V25",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V26",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V27",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          },
+          {
+            "feature": "V28",
+            "importance": 0.0,
+            "percentage": 0.0,
+            "metric": "Relative Gain (Gradient Split Improvement)"
+          }
+        ]
+      },
+      "autoencoder": {
+        "modelId": "autoencoder",
+        "modelName": "Autoencoder (Unsupervised Anomaly)",
+        "category": "DEEP_LEARNING",
+        "accuracy": 0.998,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1Score": 0.6667,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.999,
+        "decisionThreshold": 1.262,
+        "trainingTimeSec": 1.026,
+        "inferenceLatencyMs": 0.031,
+        "confusionMatrix": {
+          "tp": 2,
+          "fp": 2,
+          "tn": 996,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ],
+        "accuracyExplanation": "Autoencoder achieves 99.80% accuracy with an unsupervised anomaly threshold of 1.2620. PR-AUC is 1.0000 and Recall is 100.0%, capturing anomalies without relying on fraud labels during training.",
+        "hyperparameters": {
+          "encoding_dim": 12,
+          "hidden_dim": 20,
+          "epochs": 15,
+          "batch_size": 128,
+          "learning_rate": 0.005,
+          "percentile_threshold": 99.0
+        },
+        "featureImportance": [],
+        "reconstructionAnalysis": {
+          "threshold": 1.262,
+          "legitimateDistribution": {
+            "count": 998,
+            "meanMSE": 0.5745,
+            "medianMSE": 0.5447,
+            "p95MSE": 0.9212,
+            "maxMSE": 1.8901
+          },
+          "fraudulentDistribution": {
+            "count": 2,
+            "meanMSE": 2.8252,
+            "medianMSE": 2.8252,
+            "p95MSE": 3.1033,
+            "maxMSE": 3.1342
+          },
+          "separationFactor": 4.92,
+          "interpretation": "Legitimate transactions conform to the learned compression subspace (low MSE), while fraudulent transactions deviate substantially (high MSE), confirming label-free anomaly detection capability."
+        }
+      },
+      "lstm": {
+        "modelId": "lstm",
+        "modelName": "LSTM Recurrent Network",
+        "category": "DEEP_LEARNING",
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1Score": 1.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 1.0,
+        "decisionThreshold": 0.4,
+        "trainingTimeSec": 1.992,
+        "inferenceLatencyMs": 0.035,
+        "confusionMatrix": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 998,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 100.00%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "sequence_length": 4,
+          "hidden_units": 32,
+          "epochs": 12,
+          "batch_size": 128,
+          "learning_rate": 0.003,
+          "dropout": 0.2
+        },
+        "featureImportance": []
+      },
+      "gnn": {
+        "modelId": "gnn",
+        "modelName": "Graph Neural Network (GCN)",
+        "category": "EMERGING_AI",
+        "accuracy": 0.998,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1Score": 0.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.5,
+        "decisionThreshold": 0.18,
+        "trainingTimeSec": 0.877,
+        "inferenceLatencyMs": 0.04,
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 998,
+          "fn": 2
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.80%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (0.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "architecture": "2-Layer Graph Convolutional Network (GCN)",
+          "graph_construction": "k-NN Latent Cosine Feature Similarity",
+          "k_neighbors": 5,
+          "hidden_dim": 48,
+          "dropout": 0.2,
+          "learning_rate": 0.01,
+          "epochs": 30,
+          "academic_note": "Edges denote PCA feature proximity, not literal entity relations."
+        },
+        "featureImportance": []
+      },
+      "meta-learning": {
+        "modelId": "meta-learning",
+        "modelName": "Prototypical Network (Few-Shot)",
+        "category": "EMERGING_AI",
+        "accuracy": 0.993,
+        "precision": 0.2222,
+        "recall": 1.0,
+        "f1Score": 0.3636,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.9965,
+        "decisionThreshold": 0.06,
+        "trainingTimeSec": 0.375,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 2,
+          "fp": 7,
+          "tn": 991,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.30%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "paradigm": "Few-Shot Metric Meta-Learning (Prototypical Networks)",
+          "encoder_architecture": "MLP [30 -> 64 -> 32] with BatchNorm",
+          "k_shot": 5,
+          "q_queries": 10,
+          "episodes": 40,
+          "metric": "Squared Euclidean Distance in Projected Latent Space",
+          "temperature_tau": 1.0,
+          "learning_rate": 0.005,
+          "academic_note": "Prototypical Network centroid metric learning; explicitly not MAML."
+        },
+        "featureImportance": []
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 3,488 minority instances in training partition (k_neighbors=4). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 2 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 1 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-20261121-013710",
+    "timestamp": "2026-11-21T01:37:10.947365Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 8486,
+    "modelsEvaluated": [
+      "gnn",
+      "meta-learning"
+    ],
+    "results": {
+      "gnn": {
+        "modelId": "gnn",
+        "modelName": "Graph Neural Network (GCN)",
+        "category": "EMERGING_AI",
+        "accuracy": 0.998,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1Score": 0.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.5,
+        "decisionThreshold": 0.18,
+        "trainingTimeSec": 0.67,
+        "inferenceLatencyMs": 0.04,
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 998,
+          "fn": 2
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.80%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (0.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "architecture": "2-Layer Graph Convolutional Network (GCN)",
+          "graph_construction": "k-NN Latent Cosine Feature Similarity",
+          "k_neighbors": 5,
+          "hidden_dim": 48,
+          "dropout": 0.2,
+          "learning_rate": 0.01,
+          "epochs": 30,
+          "academic_note": "Edges denote PCA feature proximity, not literal entity relations."
+        },
+        "featureImportance": []
+      },
+      "meta-learning": {
+        "modelId": "meta-learning",
+        "modelName": "Prototypical Network (Few-Shot)",
+        "category": "EMERGING_AI",
+        "accuracy": 0.993,
+        "precision": 0.2222,
+        "recall": 1.0,
+        "f1Score": 0.3636,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.9965,
+        "decisionThreshold": 0.06,
+        "trainingTimeSec": 0.359,
+        "inferenceLatencyMs": 0.0,
+        "confusionMatrix": {
+          "tp": 2,
+          "fp": 7,
+          "tn": 991,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.30%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "paradigm": "Few-Shot Metric Meta-Learning (Prototypical Networks)",
+          "encoder_architecture": "MLP [30 -> 64 -> 32] with BatchNorm",
+          "k_shot": 5,
+          "q_queries": 10,
+          "episodes": 40,
+          "metric": "Squared Euclidean Distance in Projected Latent Space",
+          "temperature_tau": 1.0,
+          "learning_rate": 0.005,
+          "academic_note": "Prototypical Network centroid metric learning; explicitly not MAML."
+        },
+        "featureImportance": []
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 3,488 minority instances in training partition (k_neighbors=4). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 2 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 1 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-20261121-013613",
+    "timestamp": "2026-11-21T01:36:13.699135Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 8486,
+    "modelsEvaluated": [
+      "gnn",
+      "meta-learning"
+    ],
+    "results": {
+      "gnn": {
+        "modelId": "gnn",
+        "modelName": "Graph Neural Network (GCN)",
+        "category": "EMERGING_AI",
+        "accuracy": 0.998,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1Score": 0.0,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.5,
+        "decisionThreshold": 0.2,
+        "trainingTimeSec": 0.7,
+        "inferenceLatencyMs": 0.038,
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 998,
+          "fn": 2
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.80%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (0.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "architecture": "2-Layer Graph Convolutional Network (GCN)",
+          "graph_construction": "k-NN Latent Cosine Feature Similarity",
+          "k_neighbors": 5,
+          "hidden_dim": 48,
+          "dropout": 0.2,
+          "learning_rate": 0.01,
+          "epochs": 30,
+          "academic_note": "Edges denote PCA feature proximity, not literal entity relations."
+        },
+        "featureImportance": []
+      },
+      "meta-learning": {
+        "modelId": "meta-learning",
+        "modelName": "Prototypical Network (Few-Shot)",
+        "category": "EMERGING_AI",
+        "accuracy": 0.995,
+        "precision": 0.2857,
+        "recall": 1.0,
+        "f1Score": 0.4444,
+        "rocAuc": 1.0,
+        "prAuc": 1.0,
+        "balancedAccuracy": 0.9975,
+        "decisionThreshold": 0.1,
+        "trainingTimeSec": 0.377,
+        "inferenceLatencyMs": 0.001,
+        "confusionMatrix": {
+          "tp": 2,
+          "fp": 5,
+          "tn": 993,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 1.0
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.002
+          },
+          {
+            "x": 1.0,
+            "y": 0.0021
+          },
+          {
+            "x": 1.0,
+            "y": 0.0023
+          },
+          {
+            "x": 1.0,
+            "y": 0.0025
+          },
+          {
+            "x": 1.0,
+            "y": 0.0027
+          },
+          {
+            "x": 1.0,
+            "y": 0.003
+          },
+          {
+            "x": 1.0,
+            "y": 0.0033
+          },
+          {
+            "x": 1.0,
+            "y": 0.0037
+          },
+          {
+            "x": 1.0,
+            "y": 0.0042
+          },
+          {
+            "x": 1.0,
+            "y": 0.0049
+          },
+          {
+            "x": 1.0,
+            "y": 0.0059
+          },
+          {
+            "x": 1.0,
+            "y": 0.0073
+          },
+          {
+            "x": 1.0,
+            "y": 0.0096
+          },
+          {
+            "x": 1.0,
+            "y": 0.0141
+          },
+          {
+            "x": 1.0,
+            "y": 0.0263
+          },
+          {
+            "x": 1.0,
+            "y": 0.2
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 99.50%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (1.0000) and Recall (100.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "paradigm": "Few-Shot Metric Meta-Learning (Prototypical Networks)",
+          "encoder_architecture": "MLP [30 -> 64 -> 32] with BatchNorm",
+          "k_shot": 5,
+          "q_queries": 10,
+          "episodes": 40,
+          "metric": "Squared Euclidean Distance in Projected Latent Space",
+          "temperature_tau": 1.0,
+          "learning_rate": 0.005,
+          "academic_note": "Prototypical Network centroid metric learning; explicitly not MAML."
+        },
+        "featureImportance": []
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 3,488 minority instances in training partition (k_neighbors=4). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 2 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 1 real frauds (0.2%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
+    "id": "exp-20261121-013546",
+    "timestamp": "2026-11-21T01:35:46.421982Z",
+    "datasetName": "European Cardholder Benchmark (Statistical Sample)",
+    "testSize": 0.2,
+    "scalerType": "RobustScaler",
+    "splitStrategy": "STRATIFIED",
+    "imbalanceStrategy": "SMOTE",
+    "totalSamples": 1696,
+    "modelsEvaluated": [
+      "gnn",
+      "meta-learning"
+    ],
+    "results": {
+      "gnn": {
+        "modelId": "gnn",
+        "modelName": "Graph Neural Network (GCN)",
+        "category": "EMERGING_AI",
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1Score": 0.0,
+        "rocAuc": NaN,
+        "prAuc": 0.5,
+        "balancedAccuracy": 1.0,
+        "decisionThreshold": 0.5,
+        "trainingTimeSec": 0.727,
+        "inferenceLatencyMs": 0.011,
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 200,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": NaN
+          },
+          {
+            "x": 0.005,
+            "y": NaN
+          },
+          {
+            "x": 1.0,
+            "y": NaN
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 100.00%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (0.5000) and Recall (0.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "architecture": "2-Layer Graph Convolutional Network (GCN)",
+          "graph_construction": "k-NN Latent Cosine Feature Similarity",
+          "k_neighbors": 5,
+          "hidden_dim": 48,
+          "dropout": 0.2,
+          "learning_rate": 0.01,
+          "epochs": 30,
+          "academic_note": "Edges denote PCA feature proximity, not literal entity relations."
+        },
+        "featureImportance": []
+      },
+      "meta-learning": {
+        "modelId": "meta-learning",
+        "modelName": "Prototypical Network (Few-Shot)",
+        "category": "EMERGING_AI",
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1Score": 0.0,
+        "rocAuc": NaN,
+        "prAuc": 0.5,
+        "balancedAccuracy": 1.0,
+        "decisionThreshold": 0.5,
+        "trainingTimeSec": 0.107,
+        "inferenceLatencyMs": 0.011,
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 200,
+          "fn": 0
+        },
+        "rocCurve": [
+          {
+            "x": 0.0,
+            "y": NaN
+          },
+          {
+            "x": 0.005,
+            "y": NaN
+          },
+          {
+            "x": 1.0,
+            "y": NaN
+          }
+        ],
+        "prCurve": [
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          }
+        ],
+        "accuracyExplanation": "Overall accuracy is 100.00%, but in financial fraud with ~0.17% fraud prevalence, a naive baseline predicting 100% legitimate achieves 99.83% accuracy while capturing 0 frauds. PR-AUC (0.5000) and Recall (0.0%) provide the true measure of detection efficacy.",
+        "hyperparameters": {
+          "paradigm": "Few-Shot Metric Meta-Learning (Prototypical Networks)",
+          "encoder_architecture": "MLP [30 -> 64 -> 32] with BatchNorm",
+          "k_shot": 5,
+          "q_queries": 10,
+          "episodes": 40,
+          "metric": "Squared Euclidean Distance in Projected Latent Space",
+          "temperature_tau": 1.0,
+          "learning_rate": 0.005,
+          "academic_note": "Prototypical Network centroid metric learning; explicitly not MAML."
+        },
+        "featureImportance": []
+      }
+    },
+    "preprocessingSummary": "SMOTE synthesized 696 minority instances in training partition (k_neighbors=1). Validation and Test partitions preserved untouched.",
+    "leakageAudit": {
+      "allPassed": true,
+      "checks": [
+        {
+          "rule": "1. Split Before Resampling",
+          "passed": true,
+          "detail": "Data was partitioned into Train, Validation, and Test before any resampling operations."
+        },
+        {
+          "rule": "2. Zero Test Resampling Contamination",
+          "passed": true,
+          "detail": "Test set contains exactly 0 real frauds (0.0%) with zero synthetic samples."
+        },
+        {
+          "rule": "3. Zero Validation Resampling Contamination",
+          "passed": true,
+          "detail": "Validation set contains exactly 0 real frauds (0.0%) with zero synthetic samples."
+        },
+        {
+          "rule": "4. Scaler Fitted Strictly on Training Data",
+          "passed": true,
+          "detail": "Scaler parameter statistics (mean/median/IQR) were computed solely on X_train and applied forward to Val and Test."
+        },
+        {
+          "rule": "5. Reproducibility Guaranteed",
+          "passed": true,
+          "detail": "All stochastic partitions and interpolations anchored to fixed random_seed=42."
+        }
+      ]
+    }
+  },
+  {
     "id": "exp-20261119-141816",
     "timestamp": "2026-11-19T14:18:16.767809Z",
     "datasetName": "European Cardholder Benchmark (Statistical Sample)",

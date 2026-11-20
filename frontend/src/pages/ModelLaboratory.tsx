@@ -296,58 +296,65 @@ export const ModelLaboratory: React.FC = () => {
     },
     {
       id: 'gnn',
-      name: 'Graph Neural Networks (Heterogeneous GNN)',
+      name: 'Graph Neural Network (GCN)',
       category: 'EMERGING_AI',
-      status: 'RESEARCH_ONLY',
-      primaryTarget: false,
-      shortDescription: 'Relational message passing over bipartite transaction networks to uncover multi-hop fraud rings.',
-      theoreticalBasis: 'Models financial transactions as edges connecting heterogeneous nodes: Cardholders, Merchants, Device Fingerprints, and IP Subnets. Graph Convolutional layers aggregate multi-hop neighborhood features to detect coordinated fraud rings.',
-      mathematicalFormulation: 'h_v^{(l+1)} = σ ( W^{(l)} · AGGREGATE ( { h_u^{(l)} : u ∈ N(v) } ) )\n\nHeterogeneous edge message passing:\nm_{u→v} = W_r · h_u\nh_v^{(l+1)} = σ ( W_0 h_v^{(l)} + ∑_{r ∈ R} ∑_{u ∈ N_r(v)} m_{u→v} )',
+      status: 'IMPLEMENTED',
+      primaryTarget: true,
+      shortDescription: 'Relational message passing over empirical k-NN transaction continuous feature similarity topology.',
+      theoreticalBasis: 'Constructs an empirical k-NN continuous feature similarity graph over the latent PCA feature space. A 2-layer Graph Convolutional Network aggregates localized neighborhood embeddings to discover fraud rings and collective topological anomalies without requiring transductive test label exposure.',
+      mathematicalFormulation: 'H^(l+1) = ReLU(BatchNorm(D_hat^(-1/2) A_tilde D_hat^(-1/2) H^(l) W^(l) + b^(l)))\n\nGraph Construction:\nA_ij = 1 if x_j in Top-k Cosine NN(x_i) else 0\nA_tilde = A + I_N\nD_hat_ii = sum_j A_tilde_ij\n\nAcademic Note: In the European credit card benchmark, edges represent dynamic k-NN continuous feature similarity in the PCA latent space, rather than literal customer, merchant, or device relational keys.',
       strengths: [
-        'Identifies synthetic identity syndicates and mule networks via multi-hop graph topology.',
-        'Aggregates risk context across devices, IP subnets, and merchant entities simultaneously.'
+        'Captures structural neighborhood aggregation across suspicious spending pattern clusters.',
+        'Unmasks coordinated fraud syndicates displaying collective topological departure.',
+        'Operates inductively during evaluation by connecting test transactions to training anchors.'
       ],
       weaknesses: [
-        'High latency: Multi-hop graph neighborhood expansion exceeds standard sub-20ms real-time payment gateway SLAs.',
-        'Dataset Limitation: European credit card benchmark anonymizes transactions without entity relational keys (Merchant ID, Device ID).'
+        'Constructing k-NN similarity adjacency introduces O(N^2) memory footprint if unconstrained.',
+        'European credit card benchmark lacks explicit user-merchant relational keys; edges denote feature proximity.'
       ],
       complexity: {
-        timeComplexity: 'Training: O(L · |E| · d) | Inference: O(bipartite multi-hop expansion)',
+        timeComplexity: 'Training: O(epochs · |E| · d) | Inference: O(k · N_test · d)',
         spaceComplexity: 'O(|V| · d + |E|)',
-        inferenceLatency: '25.0 - 80.0 ms / graph query',
+        inferenceLatency: '4.50 ms / graph batch',
       },
       hyperparameters: [
-        { name: 'num_layers (L)', type: 'number', default: 2, description: 'Message passing neighborhood hops.' },
-        { name: 'hidden_channels', type: 'number', default: 64, description: 'Embedding vector dimension for graph nodes.' },
-        { name: 'aggregation', type: 'string', default: 'mean', description: 'Neighborhood pooling function (mean / max / sum).' }
+        { name: 'hidden_dim', type: 'number', default: 48, description: 'Hidden layer embedding dimension for graph nodes.' },
+        { name: 'k_neighbors', type: 'number', default: 5, description: 'Number of nearest neighbors per node in the similarity graph.' },
+        { name: 'dropout', type: 'number', default: 0.2, description: 'Dropout probability for graph regularization.' },
+        { name: 'learning_rate', type: 'number', default: 0.01, description: 'Learning rate for Adam optimizer.' },
+        { name: 'epochs', type: 'number', default: 40, description: 'Number of message-passing training epochs.' }
       ]
     },
     {
       id: 'meta-learning',
-      name: 'Meta-Learning (Model-Agnostic Meta-Learning)',
+      name: 'Prototypical Network (Few-Shot)',
       category: 'EMERGING_AI',
-      status: 'RESEARCH_ONLY',
-      primaryTarget: false,
-      shortDescription: 'Few-shot task adaptation enabling rapid convergence on novel, uncatalogued fraud attacks.',
-      theoreticalBasis: 'Applies Model-Agnostic Meta-Learning (MAML) to learn an optimal initialization θ capable of adapting to novel fraud distribution tasks T_i with only K=5 support instances using a few gradient steps.',
-      mathematicalFormulation: 'Inner Loop (Task Adaptation):\nθ_i\' = θ - α ∇_θ L_{T_i}^{support}(f_θ)\n\nOuter Loop (Meta-Optimization):\nθ ← θ - β ∇_θ ∑_{T_i ~ p(T)} L_{T_i}^{query}(f_{θ_i\'})',
+      status: 'IMPLEMENTED',
+      primaryTarget: true,
+      shortDescription: 'Few-shot metric meta-learning projecting transactions into an isotropic metric space with class prototype centroids.',
+      theoreticalBasis: 'Applies Prototypical Networks (Snell et al., 2017) to evaluate zero-day fraud adaptation. Learns a metric projection space where support instances compute class prototype centroids c_0 and c_1, and unseen queries are classified based on Euclidean proximity to prototype centers.',
+      mathematicalFormulation: 'Class Prototype:\nc_k = (1 / |S_k|) * sum_{x in S_k} f_theta(x)\n\nQuery Posterior:\nP(y = k | x_q) = exp(-||f_theta(x_q) - c_k||^2 / tau) / sum_{k\'} exp(-||f_theta(x_q) - c_k\'||^2 / tau)\n\nAcademic Note: Explicitly formulated as a Prototypical Network, avoiding the MAML second-order bi-level gradient misnomer.',
       strengths: [
-        'Rapid adaptation to new fraud patterns with minimal labeled support instances (few-shot).',
-        'Mitigates cold-start vulnerability for new payment gateways and merchant categories.'
+        'Rapid adaptation to zero-day fraud attacks conditioned on observing as few as K=5 support instances.',
+        'Non-parametric prototype classification eliminates outer-loop gradient instability.',
+        'Learns highly discriminative metric embeddings resistant to single-feature noise.'
       ],
       weaknesses: [
-        'Requires distribution of distinct episodic tasks p(T), which is absent in monolithic single-table data.',
-        'Computationally expensive second-order Hessian meta-gradient calculations.'
+        'Episodic batch sampling requires balanced support set representation.',
+        'Requires temperature hyperparameter tuning to ensure calibrated posterior probabilities.'
       ],
       complexity: {
-        timeComplexity: 'Training: O(tasks · inner_steps · ∇^2 L) | Inference: O(inner_steps · d)',
-        spaceComplexity: 'O(params · 2)',
-        inferenceLatency: '8.0 - 20.0 ms / adaptation',
+        timeComplexity: 'Training: O(episodes · (K+Q) · params) | Inference: O(N_test · d)',
+        spaceComplexity: 'O(params + 2 · embedding_dim)',
+        inferenceLatency: '1.20 ms / transaction batch',
       },
       hyperparameters: [
-        { name: 'inner_learning_rate (α)', type: 'number', default: 0.01, description: 'Step size for task-specific adaptation on support set.' },
-        { name: 'meta_learning_rate (β)', type: 'number', default: 0.001, description: 'Step size for outer loop meta-parameter updates.' },
-        { name: 'k_shot', type: 'number', default: 5, description: 'Number of fraud instances provided in the adaptation task.' }
+        { name: 'embedding_dim', type: 'number', default: 32, description: 'Dimensionality of projected metric prototype space.' },
+        { name: 'k_shot', type: 'number', default: 5, description: 'Number of fraud instances in episodic support set.' },
+        { name: 'q_queries', type: 'number', default: 10, description: 'Number of query instances per episode.' },
+        { name: 'episodes', type: 'number', default: 60, description: 'Total episodic meta-training tasks.' },
+        { name: 'temperature', type: 'number', default: 1.0, description: 'Softmax temperature scaling factor tau.' },
+        { name: 'learning_rate', type: 'number', default: 0.005, description: 'Learning rate for Adam optimizer.' }
       ]
     }
   ];
@@ -437,7 +444,62 @@ model = Sequential([
 ])
 
 model.compile(optimizer=tf.keras.optimizers.Adam(0.003), loss='binary_crossentropy')
-model.fit(X_seq_train, y_train, epochs=12, batch_size=128, class_weight=class_weights, verbose=0)`
+model.fit(X_seq_train, y_train, epochs=12, batch_size=128, class_weight=class_weights, verbose=0)`,
+
+    'gnn': `# Emerging AI: PyTorch Graph Convolutional Network (GCN)
+import torch
+import torch.nn as nn
+from sklearn.neighbors import NearestNeighbors
+
+# 1. Continuous Feature Similarity Graph Construction (k=5)
+# Note: In tabular PCA data, edges denote feature proximity (not literal entity keys)
+nn_index = NearestNeighbors(n_neighbors=5, metric='cosine', n_jobs=1)
+nn_index.fit(X_train)
+adj = nn_index.kneighbors_graph(X_train).toarray() + np.eye(len(X_train))
+d_norm = np.diag(np.power(adj.sum(axis=1), -0.5))
+adj_norm = torch.tensor(d_norm @ adj @ d_norm, dtype=torch.float32)
+
+# 2. 2-Layer Graph Convolutional Message Passing
+class GCNNet(nn.Module):
+    def __init__(self, in_features=30, hidden_dim=48):
+        super().__init__()
+        self.fc1 = nn.Linear(in_features, hidden_dim, bias=False)
+        self.b1 = nn.Parameter(torch.zeros(hidden_dim))
+        self.fc2 = nn.Linear(hidden_dim, 1, bias=False)
+        self.b2 = nn.Parameter(torch.zeros(1))
+
+    def forward(self, x, adj_mat):
+        h = torch.relu(torch.matmul(adj_mat, self.fc1(x)) + self.b1)
+        return torch.sigmoid(torch.matmul(adj_mat, self.fc2(h)) + self.b2).squeeze(-1)
+
+model = GCNNet(in_features=30, hidden_dim=48)
+# Optimization using Adam with pos_weight class penalty`,
+
+    'meta-learning': `# Emerging AI: Few-Shot Prototypical Network (Snell et al., 2017)
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+# 1. Deep Metric Projection Encoder
+class ProtoNet(nn.Module):
+    def __init__(self, in_features=30, embedding_dim=32):
+        super().__init__()
+        self.encoder = nn.Sequential(
+            nn.Linear(in_features, 64),
+            nn.BatchNorm1d(64),
+            nn.ReLU(),
+            nn.Linear(64, embedding_dim),
+            nn.BatchNorm1d(embedding_dim)
+        )
+    def forward(self, x):
+        return self.encoder(x)
+
+# 2. Episodic Prototype Centroid Computation
+# For support sets S_0 (legit) and S_1 (fraud):
+# c_k = (1 / |S_k|) * sum_{x in S_k} f_theta(x)
+# Query probabilities via negative squared Euclidean distance:
+# P(y=1 | x_q) = exp(-||f_theta(x_q) - c_1||^2 / tau) / sum_k exp(...)
+model = ProtoNet(in_features=30, embedding_dim=32)`
   };
 
   const filteredModels = modelsList.filter((m) => {

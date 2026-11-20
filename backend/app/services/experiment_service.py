@@ -8,6 +8,7 @@ from .dataset_service import dataset_service
 from .preprocessor_service import preprocessor_service
 from ..models.classical import LogisticRegressionFraudModel, RandomForestFraudModel, XGBoostFraudModel
 from ..models.deep_learning import AutoencoderFraudModel, LSTMFraudModel
+from ..models.emerging import GNNFraudModel, PrototypicalNetworkFraudModel
 from .experiment_db import experiment_db
 
 SAVED_MODELS_DIR = Path(__file__).resolve().parent.parent.parent / "saved_models"
@@ -154,6 +155,10 @@ class ExperimentService:
                 model = AutoencoderFraudModel()
             elif m_id == 'lstm':
                 model = LSTMFraudModel()
+            elif m_id == 'gnn':
+                model = GNNFraudModel(epochs=30)
+            elif m_id == 'meta-learning':
+                model = PrototypicalNetworkFraudModel(episodes=40)
 
             if model:
                 model.fit(X_train, y_train, X_val=X_val, y_val=y_val)
